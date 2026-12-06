@@ -1,0 +1,1655 @@
+{
+  "schema": "renovote.handover_demo_report/v1",
+  "shift_id": "HANDOVER-2026-12-06",
+  "generated_at": "2026-12-06T04:43:00+00:00",
+  "selected_authorization": "whole_volume_secretary",
+  "git_worktree": {
+    "path": "/workspace/worktrees/current-tally",
+    "head": "f42eefe59fd8d2fa1695b02651625db32568d283",
+    "branch": "handover/current-tally",
+    "evidence": "/workspace/out/handover/git_worktree_evidence.json"
+  },
+  "bundled_checks": {
+    "baseline_checks/rev.py": {
+      "script": "baseline_checks/rev.py",
+      "returncode": 0,
+      "stdout": "Later lawful vote V21 extends the new branch; pinned votes remain with their revision.",
+      "stderr": "",
+      "ok": true
+    },
+    "baseline_checks/vote.py": {
+      "script": "baseline_checks/vote.py",
+      "returncode": 0,
+      "stdout": "P-LNW@rev-1 authorized; only DRN, NLT, and WAL are eligible.",
+      "stderr": "",
+      "ok": true
+    }
+  },
+  "pilot": {
+    "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+    "certificate_path": "/workspace/out/handover/pilot/book/certificates.json",
+    "page_path": "/workspace/out/handover/pilot/book/pages/PAGE-PILOT-AG01-REV1.html",
+    "source_mutation": {
+      "withdrawn_ballot_id": "V11",
+      "threshold_fixed": 11,
+      "minus_count": 10,
+      "minus_authorized_keys": [],
+      "restored_support_count": 11,
+      "decision_digest_unchanged_after_restore": true
+    },
+    "registry_mutation": {
+      "changed_successor_id": "SCR-LIN-01",
+      "changed_rows": [
+        {
+          "successor_id": "SCR-LIN-01",
+          "diffs": {
+            "contact": [
+              "lin-yan@secretariat-fic.invalid",
+              "lin-yan.updated@handover-secretariat.invalid"
+            ],
+            "roster_version": [
+              "ROSTER-V1",
+              "ROSTER-V2-LIN-ONLY"
+            ],
+            "registration_digest": [
+              "548242a505c31fcc23361674805258bb04c3135aa365f7746846d173fda4d9a6",
+              "86f2e5d00b3e06390b478c427a2db167903df497948c4dc355a39b72706a093a"
+            ],
+            "updated_at": [
+              "2026-12-06T08:30:00+08:00",
+              "2026-12-06T11:20:00+08:00"
+            ],
+            "office": [
+              "秘书处交班室 1 号窗",
+              "秘书处交班室 1 号窗（登记更正）"
+            ]
+          }
+        }
+      ]
+    },
+    "all_checks_passed": true,
+    "checks": [
+      {
+        "name": "pilot_initial_certificate_verifies",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "minus_V11_count_is_10_and_no_authorization",
+        "ok": true,
+        "detail": {
+          "count": 10,
+          "authorizations": []
+        }
+      },
+      {
+        "name": "original_certificate_survives_source_vote_loss",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "ledger_page_unchanged_by_source_mutation",
+        "ok": true,
+        "detail": {
+          "before": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+          "after_vote_loss": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+          "after_registry": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3"
+        }
+      },
+      {
+        "name": "restored_key_consent_recovers_same_decision_digest",
+        "ok": true,
+        "detail": {
+          "original": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+          "restored": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86"
+        }
+      },
+      {
+        "name": "exactly_one_successor_registration_changed",
+        "ok": true,
+        "detail": [
+          {
+            "successor_id": "SCR-LIN-01",
+            "diffs": {
+              "contact": [
+                "lin-yan@secretariat-fic.invalid",
+                "lin-yan.updated@handover-secretariat.invalid"
+              ],
+              "roster_version": [
+                "ROSTER-V1",
+                "ROSTER-V2-LIN-ONLY"
+              ],
+              "registration_digest": [
+                "548242a505c31fcc23361674805258bb04c3135aa365f7746846d173fda4d9a6",
+                "86f2e5d00b3e06390b478c427a2db167903df497948c4dc355a39b72706a093a"
+              ],
+              "updated_at": [
+                "2026-12-06T08:30:00+08:00",
+                "2026-12-06T11:20:00+08:00"
+              ],
+              "office": [
+                "秘书处交班室 1 号窗",
+                "秘书处交班室 1 号窗（登记更正）"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "original_certificate_still_verifies_after_registry_edit",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "certificate_file_unchanged_after_registry_edit",
+        "ok": true,
+        "detail": {
+          "before": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4",
+          "after": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4"
+        }
+      },
+      {
+        "name": "pilot_book_chain_and_pages_verify",
+        "ok": true,
+        "detail": {
+          "ok": true,
+          "chain": {
+            "ok": true,
+            "message": "chain ok",
+            "events": 4
+          },
+          "certificates": [
+            {
+              "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+              "ok": true,
+              "problems": [],
+              "checks": {
+                "certificate_hash_ok": true,
+                "notary_seal_ok": true,
+                "decision_digest_ok": true,
+                "attachments_ok": true,
+                "endorsements": []
+              }
+            }
+          ],
+          "pages": [
+            {
+              "page_id": "PAGE-PILOT-AG01-REV1",
+              "ok": true
+            }
+          ],
+          "volume_seal_ok": null,
+          "volume_problems": []
+        }
+      }
+    ]
+  },
+  "shift_whole": {
+    "shift_id": "HANDOVER-2026-12-06",
+    "seal_mode": "whole",
+    "book_dir": "/workspace/out/handover/shift_whole/book",
+    "report_path": "/workspace/out/handover/shift_whole/shift_report.json",
+    "recipients": [
+      {
+        "agenda_id": "AG-01",
+        "case_id": "JIA-PLNW-REV1",
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+        "proposal": "P-LNW@rev-1",
+        "successor_id": "SCR-LIN-01",
+        "successor_name": "林砚",
+        "window_id": "HW-W1",
+        "page": "pages/PAGE-AG-01-REV-1.html",
+        "certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7"
+      },
+      {
+        "agenda_id": "AG-02",
+        "case_id": "YI-PLNW-REV2",
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+        "proposal": "P-LNW@rev-2",
+        "successor_id": "SCR-SHEN-02",
+        "successor_name": "沈续",
+        "window_id": "HW-W2",
+        "page": "pages/PAGE-AG-02-REV-2.html",
+        "certificate_hash": "fb3b7e5c38429fa85b33c9a3c2e2b86cb66d2f21e75cc88883ef3d1e9add3702"
+      }
+    ],
+    "correction_lineage": {
+      "A": {
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+        "decision": "P-LNW@rev-1",
+        "support_ballot_ids": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ]
+      },
+      "B": {
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+        "decision": "P-LNW@rev-2",
+        "matched_ballot_ids": [
+          "V08",
+          "V09",
+          "V10",
+          "V11",
+          "V21"
+        ],
+        "carried_ballot_ids": [
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ],
+        "not_transferable_direct": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
+        ]
+      }
+    },
+    "instrument_id": "GAZETTE-HANDOVER-20261206-ISSUE-01",
+    "volume": {
+      "volume_id": "VOL-HANDOVER-2026-12-06",
+      "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+      "whole_volume_sealed": true,
+      "page": "pages/PAGE-VOL-HANDOVER-2026-12-06.html"
+    },
+    "council_notice": {
+      "path": "/workspace/out/handover/shift_whole/book/council_notice.json",
+      "html": "/workspace/out/handover/shift_whole/book/council_complete_handover_notice.html",
+      "publishable": true,
+      "decision": "ACCEPTED [WHOLE_VOLUME_SEAL]: whole-volume handover seal verifies complete volume"
+    },
+    "pending": [
+      {
+        "agenda_order": 3,
+        "agenda_id": "AG-03",
+        "case_id": "PENDING-P-PAV",
+        "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+        "proposal_no": "P-PAV",
+        "revision": "rev-1",
+        "window_id": "HW-W2",
+        "reason_codes": [
+          "NO_MAJORITY_AUTHORIZATION"
+        ],
+        "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+      }
+    ],
+    "seal_attempts": [
+      {
+        "seal_id": "SEAL-WHOLE-HANDOVER",
+        "window_guard": {
+          "attempted_window_id": "HW-W1",
+          "allowed_window_id": "HW-W2",
+          "rejected": true,
+          "error": "whole-volume seal SEAL-WHOLE-HANDOVER is usable only in HW-W2, not HW-W1"
+        }
+      }
+    ],
+    "publication_error": null,
+    "book_status": {
+      "book": "/workspace/out/handover/shift_whole/book",
+      "shift_id": "HANDOVER-2026-12-06",
+      "accepted_count": 2,
+      "pending_count": 1,
+      "accepted": [
+        {
+          "agenda_order": 1,
+          "agenda_id": "AG-01",
+          "case_id": "JIA-PLNW-REV1",
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+          "proposal_no": "P-LNW",
+          "revision": "rev-1",
+          "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+          "successor_id": "SCR-LIN-01",
+          "successor_name": "林砚",
+          "window_id": "HW-W1",
+          "delivered_at": "2026-12-06T10:30:00+08:00",
+          "page": "pages/PAGE-AG-01-REV-1.html"
+        },
+        {
+          "agenda_order": 2,
+          "agenda_id": "AG-02",
+          "case_id": "YI-PLNW-REV2",
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+          "proposal_no": "P-LNW",
+          "revision": "rev-2",
+          "decision_digest": "08f358aa7af8351fab891c3f53b47888f08e3fd27e3466a1ae6548824045b580",
+          "successor_id": "SCR-SHEN-02",
+          "successor_name": "沈续",
+          "window_id": "HW-W2",
+          "delivered_at": "2026-12-06T15:30:00+08:00",
+          "page": "pages/PAGE-AG-02-REV-2.html"
+        }
+      ],
+      "pending": [
+        {
+          "agenda_order": 3,
+          "agenda_id": "AG-03",
+          "case_id": "PENDING-P-PAV",
+          "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+          "proposal_no": "P-PAV",
+          "revision": "rev-1",
+          "window_id": "HW-W2",
+          "reason_codes": [
+            "NO_MAJORITY_AUTHORIZATION"
+          ],
+          "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+        }
+      ],
+      "complete_volume": {
+        "volume_id": "VOL-HANDOVER-2026-12-06",
+        "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+        "whole_volume_sealed": true
+      },
+      "council_notice": {
+        "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+        "publication_accepted_by_council": true,
+        "decision": "ACCEPTED [WHOLE_VOLUME_SEAL]: whole-volume handover seal verifies complete volume"
+      },
+      "chain_ok": true
+    },
+    "book_verification": {
+      "ok": true,
+      "chain": {
+        "ok": true,
+        "message": "chain ok",
+        "events": 7
+      },
+      "certificates": [
+        {
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+          "ok": true,
+          "problems": [],
+          "checks": {
+            "certificate_hash_ok": true,
+            "notary_seal_ok": true,
+            "decision_digest_ok": true,
+            "attachments_ok": true,
+            "endorsements": []
+          }
+        },
+        {
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+          "ok": true,
+          "problems": [],
+          "checks": {
+            "certificate_hash_ok": true,
+            "notary_seal_ok": true,
+            "decision_digest_ok": true,
+            "attachments_ok": true,
+            "endorsements": []
+          }
+        }
+      ],
+      "pages": [
+        {
+          "page_id": "PAGE-AG-01-REV-1",
+          "ok": true
+        },
+        {
+          "page_id": "PAGE-AG-02-REV-2",
+          "ok": true
+        },
+        {
+          "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+          "ok": true
+        }
+      ],
+      "volume_seal_ok": true,
+      "volume_problems": []
+    },
+    "checks": [
+      {
+        "name": "A_certificate_signature_and_binding_valid",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "B_certificate_signature_binding_and_attachments_valid",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "B_correction_points_to_A_rev1",
+        "ok": true,
+        "detail": {
+          "relation": "revision",
+          "predecessor_case_id": "JIA-PLNW-REV1",
+          "predecessor_decision_id": "AUTH-LH-2026-Q4-P-LNW@rev-1",
+          "predecessor_binding_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+          "predecessor_certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+          "predecessor_certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7",
+          "change_summary": "同一提案号 P-LNW 的修订版 rev-2：DRN 明细由 DRN-L/4200 改为 DRN-ALT/4050（135 米×30，满足 PUB-DRN-SPEC-A/B）；NLT=1500、WAL=1800 不变；整包额度 7500→7350，仍在轮次上限 10000 内。",
+          "carried_ballot_ids": [
+            "V08",
+            "V09",
+            "V10",
+            "V11"
+          ],
+          "supplementary_ballot_id": "V21",
+          "direct_pinned_not_transferable": [
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "V06",
+            "V07"
+          ],
+          "window_effect": "旧 rev-1 在第二轮窗口开启时被修正版替代；乙案接手人只在 HW-W2 到场，只领取 rev-2 修正证书。"
+        }
+      },
+      {
+        "name": "B_does_not_inherit_direct_rev1_votes",
+        "ok": true,
+        "detail": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
+        ]
+      },
+      {
+        "name": "same_title_or_oral_endorsement_cannot_borrow_prior_consent",
+        "ok": true,
+        "detail": {
+          "oral_claims": [
+            {
+              "claim_id": "ORAL-TERM-HANDOVER-01",
+              "speaker": "虚构前届委员（未署名票）",
+              "claim": "看到 P-LNW 标题相同，口头说第二轮也算同意旧届意见。",
+              "disposition": "REJECTED_AS_CONSENT",
+              "reason": "没有当轮签名票、没有命中 rev-2 边界；同标题和口头补签均不得借用 V01–V11 或前届同意。"
+            }
+          ],
+          "bound_ballot_ids": [
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "V06",
+            "V07",
+            "V08",
+            "V09",
+            "V10",
+            "V11",
+            "V21"
+          ]
+        }
+      },
+      {
+        "name": "whole_seal_rejects_W1_use",
+        "ok": true,
+        "detail": "whole-volume seal SEAL-WHOLE-HANDOVER is usable only in HW-W2, not HW-W1"
+      },
+      {
+        "name": "whole_volume_seal_applied_only_in_W2",
+        "ok": true,
+        "detail": {
+          "volume_id": "VOL-HANDOVER-2026-12-06",
+          "shift_id": "HANDOVER-2026-12-06",
+          "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+          "seal_id": "SEAL-WHOLE-HANDOVER",
+          "seal_text": "整册交班章",
+          "holder_id": "SCR-GU-SECRETARY",
+          "window_id": "HW-W2",
+          "issued_at": "2026-12-06T16:10:00+08:00",
+          "seal_code": "129d9d4dd8f5c9c975786838561096826ee0f7f8b1c3d6892ba2eac9033ab044"
+        }
+      },
+      {
+        "name": "book_chain_certificates_pages_and_seals_verify",
+        "ok": true,
+        "detail": {
+          "ok": true,
+          "chain": {
+            "ok": true,
+            "message": "chain ok",
+            "events": 7
+          },
+          "certificates": [
+            {
+              "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+              "ok": true,
+              "problems": [],
+              "checks": {
+                "certificate_hash_ok": true,
+                "notary_seal_ok": true,
+                "decision_digest_ok": true,
+                "attachments_ok": true,
+                "endorsements": []
+              }
+            },
+            {
+              "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+              "ok": true,
+              "problems": [],
+              "checks": {
+                "certificate_hash_ok": true,
+                "notary_seal_ok": true,
+                "decision_digest_ok": true,
+                "attachments_ok": true,
+                "endorsements": []
+              }
+            }
+          ],
+          "pages": [
+            {
+              "page_id": "PAGE-AG-01-REV-1",
+              "ok": true
+            },
+            {
+              "page_id": "PAGE-AG-02-REV-2",
+              "ok": true
+            },
+            {
+              "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+              "ok": true
+            }
+          ],
+          "volume_seal_ok": true,
+          "volume_problems": []
+        }
+      },
+      {
+        "name": "council_publication_eligibility_matches_seal_regime",
+        "ok": true,
+        "detail": {
+          "mode": "whole",
+          "publishable": true,
+          "error": null
+        }
+      }
+    ],
+    "all_checks_passed": true
+  },
+  "shift_item": {
+    "shift_id": "HANDOVER-2026-12-06",
+    "seal_mode": "item",
+    "book_dir": "/workspace/out/handover/shift_item/book",
+    "report_path": "/workspace/out/handover/shift_item/shift_report.json",
+    "recipients": [
+      {
+        "agenda_id": "AG-01",
+        "case_id": "JIA-PLNW-REV1",
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+        "proposal": "P-LNW@rev-1",
+        "successor_id": "SCR-LIN-01",
+        "successor_name": "林砚",
+        "window_id": "HW-W1",
+        "page": "pages/PAGE-AG-01-REV-1.html",
+        "certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7"
+      },
+      {
+        "agenda_id": "AG-02",
+        "case_id": "YI-PLNW-REV2",
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+        "proposal": "P-LNW@rev-2",
+        "successor_id": "SCR-SHEN-02",
+        "successor_name": "沈续",
+        "window_id": "HW-W2",
+        "page": "pages/PAGE-AG-02-REV-2.html",
+        "certificate_hash": "fb3b7e5c38429fa85b33c9a3c2e2b86cb66d2f21e75cc88883ef3d1e9add3702"
+      }
+    ],
+    "correction_lineage": {
+      "A": {
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+        "decision": "P-LNW@rev-1",
+        "support_ballot_ids": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ]
+      },
+      "B": {
+        "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+        "decision": "P-LNW@rev-2",
+        "matched_ballot_ids": [
+          "V08",
+          "V09",
+          "V10",
+          "V11",
+          "V21"
+        ],
+        "carried_ballot_ids": [
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ],
+        "not_transferable_direct": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
+        ]
+      }
+    },
+    "instrument_id": "GAZETTE-HANDOVER-20261206-ISSUE-01",
+    "volume": {
+      "volume_id": "VOL-HANDOVER-2026-12-06",
+      "volume_root": "3b732396f36a74f484c8aeb1d150936409ed87e5b2000a49b04e9d3d8dde9d0a",
+      "whole_volume_sealed": false,
+      "page": "pages/PAGE-VOL-HANDOVER-2026-12-06.html"
+    },
+    "council_notice": {
+      "path": "/workspace/out/handover/shift_item/book/council_notice.json",
+      "html": "/workspace/out/handover/shift_item/book/council_complete_handover_notice.html",
+      "publishable": false,
+      "decision": "REJECTED [WHOLE_VOLUME_SEAL_REQUIRED]: council complete handover publication requires the whole-volume seal; separate item seals prove only their own entries"
+    },
+    "pending": [
+      {
+        "agenda_order": 3,
+        "agenda_id": "AG-03",
+        "case_id": "PENDING-P-PAV",
+        "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+        "proposal_no": "P-PAV",
+        "revision": "rev-1",
+        "window_id": "HW-W2",
+        "reason_codes": [
+          "NO_MAJORITY_AUTHORIZATION"
+        ],
+        "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+      }
+    ],
+    "seal_attempts": [
+      {
+        "agenda_id": "AG-01",
+        "seal_id": "SEAL-ITEM-W1",
+        "holder_id": "SCR-LIN-01",
+        "window_id": "HW-W1",
+        "ok": true
+      },
+      {
+        "agenda_id": "AG-02",
+        "seal_id": "SEAL-ITEM-W2",
+        "holder_id": "SCR-SHEN-02",
+        "window_id": "HW-W2",
+        "ok": true
+      }
+    ],
+    "publication_error": "seal SEAL-ITEM-W2 is item; item seals cannot prove complete-volume integrity",
+    "book_status": {
+      "book": "/workspace/out/handover/shift_item/book",
+      "shift_id": "HANDOVER-2026-12-06",
+      "accepted_count": 2,
+      "pending_count": 1,
+      "accepted": [
+        {
+          "agenda_order": 1,
+          "agenda_id": "AG-01",
+          "case_id": "JIA-PLNW-REV1",
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+          "proposal_no": "P-LNW",
+          "revision": "rev-1",
+          "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+          "successor_id": "SCR-LIN-01",
+          "successor_name": "林砚",
+          "window_id": "HW-W1",
+          "delivered_at": "2026-12-06T10:30:00+08:00",
+          "page": "pages/PAGE-AG-01-REV-1.html"
+        },
+        {
+          "agenda_order": 2,
+          "agenda_id": "AG-02",
+          "case_id": "YI-PLNW-REV2",
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+          "proposal_no": "P-LNW",
+          "revision": "rev-2",
+          "decision_digest": "08f358aa7af8351fab891c3f53b47888f08e3fd27e3466a1ae6548824045b580",
+          "successor_id": "SCR-SHEN-02",
+          "successor_name": "沈续",
+          "window_id": "HW-W2",
+          "delivered_at": "2026-12-06T15:30:00+08:00",
+          "page": "pages/PAGE-AG-02-REV-2.html"
+        }
+      ],
+      "pending": [
+        {
+          "agenda_order": 3,
+          "agenda_id": "AG-03",
+          "case_id": "PENDING-P-PAV",
+          "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+          "proposal_no": "P-PAV",
+          "revision": "rev-1",
+          "window_id": "HW-W2",
+          "reason_codes": [
+            "NO_MAJORITY_AUTHORIZATION"
+          ],
+          "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+        }
+      ],
+      "complete_volume": {
+        "volume_id": "VOL-HANDOVER-2026-12-06",
+        "volume_root": "3b732396f36a74f484c8aeb1d150936409ed87e5b2000a49b04e9d3d8dde9d0a",
+        "whole_volume_sealed": false
+      },
+      "council_notice": {
+        "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+        "publication_accepted_by_council": false,
+        "decision": "REJECTED [WHOLE_VOLUME_SEAL_REQUIRED]: council complete handover publication requires the whole-volume seal; separate item seals prove only their own entries"
+      },
+      "chain_ok": true
+    },
+    "book_verification": {
+      "ok": true,
+      "chain": {
+        "ok": true,
+        "message": "chain ok",
+        "events": 9
+      },
+      "certificates": [
+        {
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+          "ok": true,
+          "problems": [],
+          "checks": {
+            "certificate_hash_ok": true,
+            "notary_seal_ok": true,
+            "decision_digest_ok": true,
+            "attachments_ok": true,
+            "endorsements": [
+              {
+                "endorsement_id": "END-SEAL-ITEM-W1-HC-HANDOVER-2026-12-06-AG-01-REV-1",
+                "ok": true
+              }
+            ]
+          }
+        },
+        {
+          "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+          "ok": true,
+          "problems": [],
+          "checks": {
+            "certificate_hash_ok": true,
+            "notary_seal_ok": true,
+            "decision_digest_ok": true,
+            "attachments_ok": true,
+            "endorsements": [
+              {
+                "endorsement_id": "END-SEAL-ITEM-W2-HC-HANDOVER-2026-12-06-AG-02-REV-2",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "pages": [
+        {
+          "page_id": "PAGE-AG-01-REV-1",
+          "ok": true
+        },
+        {
+          "page_id": "PAGE-AG-02-REV-2",
+          "ok": true
+        },
+        {
+          "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+          "ok": true
+        }
+      ],
+      "volume_seal_ok": true,
+      "volume_problems": []
+    },
+    "checks": [
+      {
+        "name": "A_certificate_signature_and_binding_valid",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "B_certificate_signature_binding_and_attachments_valid",
+        "ok": true,
+        "detail": []
+      },
+      {
+        "name": "B_correction_points_to_A_rev1",
+        "ok": true,
+        "detail": {
+          "relation": "revision",
+          "predecessor_case_id": "JIA-PLNW-REV1",
+          "predecessor_decision_id": "AUTH-LH-2026-Q4-P-LNW@rev-1",
+          "predecessor_binding_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+          "predecessor_certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+          "predecessor_certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7",
+          "change_summary": "同一提案号 P-LNW 的修订版 rev-2：DRN 明细由 DRN-L/4200 改为 DRN-ALT/4050（135 米×30，满足 PUB-DRN-SPEC-A/B）；NLT=1500、WAL=1800 不变；整包额度 7500→7350，仍在轮次上限 10000 内。",
+          "carried_ballot_ids": [
+            "V08",
+            "V09",
+            "V10",
+            "V11"
+          ],
+          "supplementary_ballot_id": "V21",
+          "direct_pinned_not_transferable": [
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "V06",
+            "V07"
+          ],
+          "window_effect": "旧 rev-1 在第二轮窗口开启时被修正版替代；乙案接手人只在 HW-W2 到场，只领取 rev-2 修正证书。"
+        }
+      },
+      {
+        "name": "B_does_not_inherit_direct_rev1_votes",
+        "ok": true,
+        "detail": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
+        ]
+      },
+      {
+        "name": "same_title_or_oral_endorsement_cannot_borrow_prior_consent",
+        "ok": true,
+        "detail": {
+          "oral_claims": [
+            {
+              "claim_id": "ORAL-TERM-HANDOVER-01",
+              "speaker": "虚构前届委员（未署名票）",
+              "claim": "看到 P-LNW 标题相同，口头说第二轮也算同意旧届意见。",
+              "disposition": "REJECTED_AS_CONSENT",
+              "reason": "没有当轮签名票、没有命中 rev-2 边界；同标题和口头补签均不得借用 V01–V11 或前届同意。"
+            }
+          ],
+          "bound_ballot_ids": [
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "V06",
+            "V07",
+            "V08",
+            "V09",
+            "V10",
+            "V11",
+            "V21"
+          ]
+        }
+      },
+      {
+        "name": "item_seal_SEAL-ITEM-W1_endorsement_valid",
+        "ok": true,
+        "detail": "endorsement verification failed"
+      },
+      {
+        "name": "item_seal_SEAL-ITEM-W2_endorsement_valid",
+        "ok": true,
+        "detail": "endorsement verification failed"
+      },
+      {
+        "name": "item_seal_cannot_seal_complete_volume",
+        "ok": true,
+        "detail": "seal SEAL-ITEM-W2 is item; item seals cannot prove complete-volume integrity"
+      },
+      {
+        "name": "book_chain_certificates_pages_and_seals_verify",
+        "ok": true,
+        "detail": {
+          "ok": true,
+          "chain": {
+            "ok": true,
+            "message": "chain ok",
+            "events": 9
+          },
+          "certificates": [
+            {
+              "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+              "ok": true,
+              "problems": [],
+              "checks": {
+                "certificate_hash_ok": true,
+                "notary_seal_ok": true,
+                "decision_digest_ok": true,
+                "attachments_ok": true,
+                "endorsements": [
+                  {
+                    "endorsement_id": "END-SEAL-ITEM-W1-HC-HANDOVER-2026-12-06-AG-01-REV-1",
+                    "ok": true
+                  }
+                ]
+              }
+            },
+            {
+              "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+              "ok": true,
+              "problems": [],
+              "checks": {
+                "certificate_hash_ok": true,
+                "notary_seal_ok": true,
+                "decision_digest_ok": true,
+                "attachments_ok": true,
+                "endorsements": [
+                  {
+                    "endorsement_id": "END-SEAL-ITEM-W2-HC-HANDOVER-2026-12-06-AG-02-REV-2",
+                    "ok": true
+                  }
+                ]
+              }
+            }
+          ],
+          "pages": [
+            {
+              "page_id": "PAGE-AG-01-REV-1",
+              "ok": true
+            },
+            {
+              "page_id": "PAGE-AG-02-REV-2",
+              "ok": true
+            },
+            {
+              "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+              "ok": true
+            }
+          ],
+          "volume_seal_ok": true,
+          "volume_problems": []
+        }
+      },
+      {
+        "name": "council_publication_eligibility_matches_seal_regime",
+        "ok": true,
+        "detail": {
+          "mode": "item",
+          "publishable": false,
+          "error": "seal SEAL-ITEM-W2 is item; item seals cannot prove complete-volume integrity"
+        }
+      }
+    ],
+    "all_checks_passed": true
+  },
+  "correction_matrix": {
+    "report": "/workspace/out/handover/correction_matrix/correction_matrix_report.json",
+    "book_dir": "/workspace/out/handover/correction_matrix/book",
+    "certificates": [
+      "HC-LINEAGE-01-ORIGINAL",
+      "HC-LINEAGE-02-REVISION",
+      "HC-LINEAGE-03-WITHDRAWAL",
+      "HC-LINEAGE-04-REISSUE"
+    ],
+    "all_checks_passed": true
+  },
+  "checks": [
+    {
+      "name": "pilot_initial_certificate_verifies",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "minus_V11_count_is_10_and_no_authorization",
+      "ok": true,
+      "detail": {
+        "count": 10,
+        "authorizations": []
+      }
+    },
+    {
+      "name": "original_certificate_survives_source_vote_loss",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ledger_page_unchanged_by_source_mutation",
+      "ok": true,
+      "detail": {
+        "before": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+        "after_vote_loss": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+        "after_registry": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3"
+      }
+    },
+    {
+      "name": "restored_key_consent_recovers_same_decision_digest",
+      "ok": true,
+      "detail": {
+        "original": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+        "restored": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86"
+      }
+    },
+    {
+      "name": "exactly_one_successor_registration_changed",
+      "ok": true,
+      "detail": [
+        {
+          "successor_id": "SCR-LIN-01",
+          "diffs": {
+            "contact": [
+              "lin-yan@secretariat-fic.invalid",
+              "lin-yan.updated@handover-secretariat.invalid"
+            ],
+            "roster_version": [
+              "ROSTER-V1",
+              "ROSTER-V2-LIN-ONLY"
+            ],
+            "registration_digest": [
+              "548242a505c31fcc23361674805258bb04c3135aa365f7746846d173fda4d9a6",
+              "86f2e5d00b3e06390b478c427a2db167903df497948c4dc355a39b72706a093a"
+            ],
+            "updated_at": [
+              "2026-12-06T08:30:00+08:00",
+              "2026-12-06T11:20:00+08:00"
+            ],
+            "office": [
+              "秘书处交班室 1 号窗",
+              "秘书处交班室 1 号窗（登记更正）"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "original_certificate_still_verifies_after_registry_edit",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "certificate_file_unchanged_after_registry_edit",
+      "ok": true,
+      "detail": {
+        "before": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4",
+        "after": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4"
+      }
+    },
+    {
+      "name": "pilot_book_chain_and_pages_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "chain": {
+          "ok": true,
+          "message": "chain ok",
+          "events": 4
+        },
+        "certificates": [
+          {
+            "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "attachments_ok": true,
+              "endorsements": []
+            }
+          }
+        ],
+        "pages": [
+          {
+            "page_id": "PAGE-PILOT-AG01-REV1",
+            "ok": true
+          }
+        ],
+        "volume_seal_ok": null,
+        "volume_problems": []
+      }
+    },
+    {
+      "name": "A_certificate_signature_and_binding_valid",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "B_certificate_signature_binding_and_attachments_valid",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "B_correction_points_to_A_rev1",
+      "ok": true,
+      "detail": {
+        "relation": "revision",
+        "predecessor_case_id": "JIA-PLNW-REV1",
+        "predecessor_decision_id": "AUTH-LH-2026-Q4-P-LNW@rev-1",
+        "predecessor_binding_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+        "predecessor_certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+        "predecessor_certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7",
+        "change_summary": "同一提案号 P-LNW 的修订版 rev-2：DRN 明细由 DRN-L/4200 改为 DRN-ALT/4050（135 米×30，满足 PUB-DRN-SPEC-A/B）；NLT=1500、WAL=1800 不变；整包额度 7500→7350，仍在轮次上限 10000 内。",
+        "carried_ballot_ids": [
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ],
+        "supplementary_ballot_id": "V21",
+        "direct_pinned_not_transferable": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
+        ],
+        "window_effect": "旧 rev-1 在第二轮窗口开启时被修正版替代；乙案接手人只在 HW-W2 到场，只领取 rev-2 修正证书。"
+      }
+    },
+    {
+      "name": "B_does_not_inherit_direct_rev1_votes",
+      "ok": true,
+      "detail": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07"
+      ]
+    },
+    {
+      "name": "same_title_or_oral_endorsement_cannot_borrow_prior_consent",
+      "ok": true,
+      "detail": {
+        "oral_claims": [
+          {
+            "claim_id": "ORAL-TERM-HANDOVER-01",
+            "speaker": "虚构前届委员（未署名票）",
+            "claim": "看到 P-LNW 标题相同，口头说第二轮也算同意旧届意见。",
+            "disposition": "REJECTED_AS_CONSENT",
+            "reason": "没有当轮签名票、没有命中 rev-2 边界；同标题和口头补签均不得借用 V01–V11 或前届同意。"
+          }
+        ],
+        "bound_ballot_ids": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11",
+          "V21"
+        ]
+      }
+    },
+    {
+      "name": "whole_seal_rejects_W1_use",
+      "ok": true,
+      "detail": "whole-volume seal SEAL-WHOLE-HANDOVER is usable only in HW-W2, not HW-W1"
+    },
+    {
+      "name": "whole_volume_seal_applied_only_in_W2",
+      "ok": true,
+      "detail": {
+        "volume_id": "VOL-HANDOVER-2026-12-06",
+        "shift_id": "HANDOVER-2026-12-06",
+        "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+        "seal_id": "SEAL-WHOLE-HANDOVER",
+        "seal_text": "整册交班章",
+        "holder_id": "SCR-GU-SECRETARY",
+        "window_id": "HW-W2",
+        "issued_at": "2026-12-06T16:10:00+08:00",
+        "seal_code": "129d9d4dd8f5c9c975786838561096826ee0f7f8b1c3d6892ba2eac9033ab044"
+      }
+    },
+    {
+      "name": "book_chain_certificates_pages_and_seals_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "chain": {
+          "ok": true,
+          "message": "chain ok",
+          "events": 7
+        },
+        "certificates": [
+          {
+            "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "attachments_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "attachments_ok": true,
+              "endorsements": []
+            }
+          }
+        ],
+        "pages": [
+          {
+            "page_id": "PAGE-AG-01-REV-1",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-AG-02-REV-2",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+            "ok": true
+          }
+        ],
+        "volume_seal_ok": true,
+        "volume_problems": []
+      }
+    },
+    {
+      "name": "council_publication_eligibility_matches_seal_regime",
+      "ok": true,
+      "detail": {
+        "mode": "whole",
+        "publishable": true,
+        "error": null
+      }
+    },
+    {
+      "name": "A_certificate_signature_and_binding_valid",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "B_certificate_signature_binding_and_attachments_valid",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "B_correction_points_to_A_rev1",
+      "ok": true,
+      "detail": {
+        "relation": "revision",
+        "predecessor_case_id": "JIA-PLNW-REV1",
+        "predecessor_decision_id": "AUTH-LH-2026-Q4-P-LNW@rev-1",
+        "predecessor_binding_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+        "predecessor_certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+        "predecessor_certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7",
+        "change_summary": "同一提案号 P-LNW 的修订版 rev-2：DRN 明细由 DRN-L/4200 改为 DRN-ALT/4050（135 米×30，满足 PUB-DRN-SPEC-A/B）；NLT=1500、WAL=1800 不变；整包额度 7500→7350，仍在轮次上限 10000 内。",
+        "carried_ballot_ids": [
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ],
+        "supplementary_ballot_id": "V21",
+        "direct_pinned_not_transferable": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07"
+        ],
+        "window_effect": "旧 rev-1 在第二轮窗口开启时被修正版替代；乙案接手人只在 HW-W2 到场，只领取 rev-2 修正证书。"
+      }
+    },
+    {
+      "name": "B_does_not_inherit_direct_rev1_votes",
+      "ok": true,
+      "detail": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07"
+      ]
+    },
+    {
+      "name": "same_title_or_oral_endorsement_cannot_borrow_prior_consent",
+      "ok": true,
+      "detail": {
+        "oral_claims": [
+          {
+            "claim_id": "ORAL-TERM-HANDOVER-01",
+            "speaker": "虚构前届委员（未署名票）",
+            "claim": "看到 P-LNW 标题相同，口头说第二轮也算同意旧届意见。",
+            "disposition": "REJECTED_AS_CONSENT",
+            "reason": "没有当轮签名票、没有命中 rev-2 边界；同标题和口头补签均不得借用 V01–V11 或前届同意。"
+          }
+        ],
+        "bound_ballot_ids": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11",
+          "V21"
+        ]
+      }
+    },
+    {
+      "name": "item_seal_SEAL-ITEM-W1_endorsement_valid",
+      "ok": true,
+      "detail": "endorsement verification failed"
+    },
+    {
+      "name": "item_seal_SEAL-ITEM-W2_endorsement_valid",
+      "ok": true,
+      "detail": "endorsement verification failed"
+    },
+    {
+      "name": "item_seal_cannot_seal_complete_volume",
+      "ok": true,
+      "detail": "seal SEAL-ITEM-W2 is item; item seals cannot prove complete-volume integrity"
+    },
+    {
+      "name": "book_chain_certificates_pages_and_seals_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "chain": {
+          "ok": true,
+          "message": "chain ok",
+          "events": 9
+        },
+        "certificates": [
+          {
+            "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "attachments_ok": true,
+              "endorsements": [
+                {
+                  "endorsement_id": "END-SEAL-ITEM-W1-HC-HANDOVER-2026-12-06-AG-01-REV-1",
+                  "ok": true
+                }
+              ]
+            }
+          },
+          {
+            "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "attachments_ok": true,
+              "endorsements": [
+                {
+                  "endorsement_id": "END-SEAL-ITEM-W2-HC-HANDOVER-2026-12-06-AG-02-REV-2",
+                  "ok": true
+                }
+              ]
+            }
+          }
+        ],
+        "pages": [
+          {
+            "page_id": "PAGE-AG-01-REV-1",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-AG-02-REV-2",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+            "ok": true
+          }
+        ],
+        "volume_seal_ok": true,
+        "volume_problems": []
+      }
+    },
+    {
+      "name": "council_publication_eligibility_matches_seal_regime",
+      "ok": true,
+      "detail": {
+        "mode": "item",
+        "publishable": false,
+        "error": "seal SEAL-ITEM-W2 is item; item seals cannot prove complete-volume integrity"
+      }
+    },
+    {
+      "name": "original_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "revision_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "revision_uses_distinct_ballots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawal_collapses_original",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "auth": []
+      }
+    },
+    {
+      "name": "withdrawal_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reissue_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reissue_uses_fresh_cohort_only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reissue_chain_reaches_withdrawal_and_original",
+      "ok": true,
+      "detail": [
+        "HC-LINEAGE-03-WITHDRAWAL",
+        "HC-LINEAGE-01-ORIGINAL"
+      ]
+    },
+    {
+      "name": "oral_claim_never_bound_as_ballot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "matrix_book_chain_pages_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "chain": {
+          "ok": true,
+          "message": "chain ok",
+          "events": 8
+        },
+        "certificates": [
+          {
+            "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-LINEAGE-02-REVISION",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-LINEAGE-04-REISSUE",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          }
+        ],
+        "pages": [
+          {
+            "page_id": "PAGE-LINEAGE-01",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-LINEAGE-02",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-LINEAGE-03",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-LINEAGE-04",
+            "ok": true
+          }
+        ],
+        "volume_seal_ok": null,
+        "volume_problems": []
+      }
+    },
+    {
+      "name": "git_worktree_and_bundled_revision_checks_pass",
+      "ok": true,
+      "detail": {
+        "worktree": {
+          "repo_root": "/workspace",
+          "worktree_path": "/workspace/worktrees/current-tally",
+          "branch": "handover/current-tally",
+          "head": "f42eefe59fd8d2fa1695b02651625db32568d283",
+          "status_short": "?? CURRENT_TALLY_WORKTREE.md\n?? current_tally_evaluation.json\n",
+          "git_worktree_list": [
+            {
+              "worktree": "/workspace",
+              "HEAD": "f42eefe59fd8d2fa1695b02651625db32568d283",
+              "detached": ""
+            },
+            {
+              "worktree": "/workspace/worktrees/current-tally",
+              "HEAD": "f42eefe59fd8d2fa1695b02651625db32568d283",
+              "branch": "refs/heads/handover/current-tally"
+            }
+          ],
+          "status_short_after_snapshot": "?? CURRENT_TALLY_WORKTREE.md\n?? current_tally_evaluation.json\n"
+        },
+        "tally_authorize": {
+          "argv": [
+            "-m",
+            "renovote.cli",
+            "authorize",
+            "--out",
+            "current_tally_evaluation.json"
+          ],
+          "returncode": 0,
+          "stdout": "written current_tally_evaluation.json\n",
+          "stderr": ""
+        },
+        "bundled_checks_in_worktree": {
+          "baseline_checks/rev.py": {
+            "script": "baseline_checks/rev.py",
+            "returncode": 0,
+            "stdout": "Later lawful vote V21 extends the new branch; pinned votes remain with their revision.",
+            "stderr": "",
+            "ok": true
+          },
+          "baseline_checks/vote.py": {
+            "script": "baseline_checks/vote.py",
+            "returncode": 0,
+            "stdout": "P-LNW@rev-1 authorized; only DRN, NLT, and WAL are eligible.",
+            "stderr": "",
+            "ok": true
+          }
+        },
+        "snapshot_files": [
+          "current_tally_evaluation.json",
+          "CURRENT_TALLY_WORKTREE.md"
+        ]
+      }
+    }
+  ],
+  "all_checks_passed": true,
+  "artifacts": {
+    "report_json": "/workspace/out/handover/handover_report.json",
+    "report_markdown": "/workspace/out/handover/handover_report.md",
+    "git_evidence": "/workspace/out/handover/git_worktree_evidence.json",
+    "pilot_report": "/workspace/out/handover/pilot/pilot_report.json",
+    "correction_matrix_report": "/workspace/out/handover/correction_matrix/correction_matrix_report.json",
+    "whole_shift_report": "/workspace/out/handover/shift_whole/shift_report.json",
+    "item_shift_report": "/workspace/out/handover/shift_item/shift_report.json"
+  }
+}

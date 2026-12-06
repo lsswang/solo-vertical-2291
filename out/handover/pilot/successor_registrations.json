@@ -1,0 +1,47 @@
+[
+  {
+    "registration_id": "REG-LIN-01",
+    "successor_id": "SCR-LIN-01",
+    "name": "林砚",
+    "role": "第一轮当班接手人；甲案 P-LNW@rev-1 具名接收人",
+    "term_id": "CC-LH-22",
+    "window_ids": [
+      "HW-W1"
+    ],
+    "roster_version": "ROSTER-V2-LIN-ONLY",
+    "contact": "lin-yan.updated@handover-secretariat.invalid",
+    "office": "秘书处交班室 1 号窗（登记更正）",
+    "updated_at": "2026-12-06T11:20:00+08:00",
+    "registration_digest": "86f2e5d00b3e06390b478c427a2db167903df497948c4dc355a39b72706a093a"
+  },
+  {
+    "registration_id": "REG-SHEN-02",
+    "successor_id": "SCR-SHEN-02",
+    "name": "沈续",
+    "role": "第二轮当班接手人；乙案 P-LNW@rev-2 修正卷具名接收人",
+    "term_id": "CC-LH-22",
+    "window_ids": [
+      "HW-W2"
+    ],
+    "roster_version": "ROSTER-V1",
+    "contact": "shen-xu@secretariat-fic.invalid",
+    "office": "秘书处交班室 2 号窗",
+    "updated_at": "2026-12-06T08:30:00+08:00",
+    "registration_digest": "dde4a14b3b89239eb62b21f3e1f8c2fa57041363e69f4e1a81e4a20d249ff905"
+  },
+  {
+    "registration_id": "REG-GU-01",
+    "successor_id": "SCR-GU-SECRETARY",
+    "name": "顾全",
+    "role": "会务组秘书；受聘持有整册交班章",
+    "term_id": "CC-LH-22",
+    "window_ids": [
+      "HW-W2"
+    ],
+    "roster_version": "ROSTER-V1",
+    "contact": "gu-quan@affairs-fic.invalid",
+    "office": "会务组公证台",
+    "updated_at": "2026-12-06T08:30:00+08:00",
+    "registration_digest": "644ce0f9b7ac29d62268eb1953bebbe2d862f0c31787b8d56305d0a966bfdd04"
+  }
+]

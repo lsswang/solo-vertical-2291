@@ -1,0 +1,298 @@
+[
+  {
+    "schema": "renovote.named_handover_certificate/v1",
+    "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+    "certificate_kind": "named_handover_decision",
+    "notary_desk_id": "NOTARY-HANDOVER-2184",
+    "shift_id": "HANDOVER-2026-12-06",
+    "issued_at": "2026-12-06T10:30:00+08:00",
+    "agenda_order": 1,
+    "agenda_id": "AG-01",
+    "case_id": "JIA-PLNW-REV1",
+    "agenda_title": "甲：P-LNW 同名议案 rev-1 授权第一轮已确定，林砚只来第一轮",
+    "decision": {
+      "decision_id": "AUTH-LH-2026-Q4-P-LNW@rev-1",
+      "case_id": "JIA-PLNW-REV1",
+      "agenda_id": "AG-01",
+      "proposal_no": "P-LNW",
+      "title": "左排水 + 夜灯 + 围墙修缮 成套包（封票前公布整包）",
+      "term_id": "CC-LH-22",
+      "round_id": "LH-2026-Q4",
+      "revision": "rev-1",
+      "status": "effective_at_W1",
+      "applicable_window_id": "HW-W1",
+      "effective_from": "2026-11-25T18:00:00+08:00",
+      "effective_to": "2026-12-06T14:00:00+08:00",
+      "authorization_id": "AUTH-LH-2026-Q4-P-LNW@rev-1",
+      "composition": [
+        {
+          "item_code": "DRN",
+          "role": "drainage",
+          "detail_id": "DRN-L",
+          "detail_name": "排水左线方案（左幅沟槽改造）",
+          "approved_quota": 4200,
+          "unit": "米",
+          "condition_tags": [
+            "PUB-DRN-SPEC-A"
+          ]
+        },
+        {
+          "item_code": "NLT",
+          "role": "night_light",
+          "detail_id": "NLT-STD",
+          "detail_name": "LED 夜灯 30 盏（同批排水配套）",
+          "approved_quota": 1500,
+          "unit": "盏",
+          "condition_tags": []
+        },
+        {
+          "item_code": "WAL",
+          "role": "wall_repair",
+          "detail_id": "WAL-STD",
+          "detail_name": "沿街围墙修缮 50 米",
+          "approved_quota": 1800,
+          "unit": "米",
+          "condition_tags": []
+        }
+      ],
+      "approved_total": 7500,
+      "round_budget_cap": 10000,
+      "consent_basis": {
+        "rule": "atomic whole-package strict majority; no cross-ballot item stitching",
+        "valid_ballot_count": 20,
+        "majority_threshold": 11,
+        "support_count": 11,
+        "support_ballot_ids": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ],
+        "pivotal_ballot_ids": [
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05",
+          "V06",
+          "V07",
+          "V08",
+          "V09",
+          "V10",
+          "V11"
+        ]
+      },
+      "ballot_evidence": [
+        {
+          "ballot_id": "V01",
+          "group_id": "G01",
+          "group_name": "东街第一住户组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-21T19:00:00+08:00",
+          "ballot_sha256": "dbf2d41ed06344f852da3a574bf8aa44be4bd82d1b0f4e6ab9e6f77c979dba18",
+          "signature_sha256": "3043d0341b43663706a5c6ccd5d5679a4d4cc2252530cad9ab030cef431cf1a7"
+        },
+        {
+          "ballot_id": "V02",
+          "group_id": "G02",
+          "group_name": "东街第二住户组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-22T19:00:00+08:00",
+          "ballot_sha256": "031d1bc0258b613fa4247eba12a0a1e1370b72cc91afa95bb5b63718583ee1a9",
+          "signature_sha256": "cd9e7c153eb58c35ec66220a5713e8a1818c81b69fddcc1e2e97895fbf90ab5e"
+        },
+        {
+          "ballot_id": "V03",
+          "group_id": "G03",
+          "group_name": "东街第三住户组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-23T19:00:00+08:00",
+          "ballot_sha256": "60f018af648deddf6fd74152e94341eae721fca4c77f928048ebe0f73c27c396",
+          "signature_sha256": "477935a142891f60252dd35fac4b1266b4d3d0e942ccee38e12b637374a1982a"
+        },
+        {
+          "ballot_id": "V04",
+          "group_id": "G04",
+          "group_name": "中街第一院落组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-24T19:00:00+08:00",
+          "ballot_sha256": "66b1f12f8a0e78700182984c1bb25e125f589f41a4f5c2018d14b807a50f4bef",
+          "signature_sha256": "515851b0c97c7d73379e17c4b75a1f7de180e060df0b1b6525a7acd896c4f8d0"
+        },
+        {
+          "ballot_id": "V05",
+          "group_id": "G05",
+          "group_name": "中街第二院落组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-25T19:00:00+08:00",
+          "ballot_sha256": "2471c98542322558dc2c837ca1d3462d90bbda4b8df321f5a50736a76e0f9c7f",
+          "signature_sha256": "222414b72417234b4f9a095c9be7e2864037d743f0825043042d2d0ea8b37c2b"
+        },
+        {
+          "ballot_id": "V06",
+          "group_id": "G06",
+          "group_name": "西街第一住户组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-26T19:00:00+08:00",
+          "ballot_sha256": "f94ac655df2c702f4a47b5ad2b649f88ea71801e8d6678fe87ae46d82bd2c74c",
+          "signature_sha256": "307bac3f44b66b76cf223c2c24f99378b607b16115f21865393f42d2be828614"
+        },
+        {
+          "ballot_id": "V07",
+          "group_id": "G07",
+          "group_name": "西街第二住户组",
+          "kind": "direct_package",
+          "signed_at": "2026-11-27T19:00:00+08:00",
+          "ballot_sha256": "a4a5d0da3f66173345a84b7f89c55511e7a2851817b12d157f2c638f1c23d858",
+          "signature_sha256": "6bfdbf842833e127475a63b83ae6b8ec0d8faad30b216144390781b1f2a07a9a"
+        },
+        {
+          "ballot_id": "V08",
+          "group_id": "G08",
+          "group_name": "临街餐饮商户组",
+          "kind": "conditional_scope",
+          "signed_at": "2026-11-22T20:30:00+08:00",
+          "ballot_sha256": "0aedf29800b9d24f152a9430b42fd8484a457a49a3abe51818d31e11159804cb",
+          "signature_sha256": "5f33f6e5f78eebc920ef34259fb3c3c9d753d7e391c06dd35fccbfd27bcb1a3f"
+        },
+        {
+          "ballot_id": "V09",
+          "group_id": "G09",
+          "group_name": "临街零售商户组",
+          "kind": "conditional_scope",
+          "signed_at": "2026-11-23T20:30:00+08:00",
+          "ballot_sha256": "4113d15b8483dc2cfbf32739bd28f7ff6a234c326ecc889e70938058c484ae4e",
+          "signature_sha256": "93527e70ff4167126a70ab0a59254f94bc0d0dd3c087b22ee909107dac675ab6"
+        },
+        {
+          "ballot_id": "V10",
+          "group_id": "G10",
+          "group_name": "社区议事代表一组",
+          "kind": "conditional_scope",
+          "signed_at": "2026-11-24T20:30:00+08:00",
+          "ballot_sha256": "59fc9e684fd357a45eb2d1033c0b0a30befba50063444259f7627602e40192c9",
+          "signature_sha256": "66f7c0c3c2688eb095a24eb6f5f49ddd86c373907a64e2600dbe695843076459"
+        },
+        {
+          "ballot_id": "V11",
+          "group_id": "G11",
+          "group_name": "社区议事代表二组（关键第11票）",
+          "kind": "conditional_scope",
+          "signed_at": "2026-11-25T20:30:00+08:00",
+          "ballot_sha256": "7cec78027d610dcacf6783a1dec69b5a34817823173b2afd20c8ced334319ec9",
+          "signature_sha256": "b2af007cb3e86bb2b2dacbe62eb792f98fdace845891983a3c36abad92baf1ae"
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "data/round.json",
+          "bytes": 2156,
+          "sha256": "73b051bde515d567ac8b046c74d668557e50efe746569770a5987bda7719ad47"
+        },
+        {
+          "path": "data/proposals.json",
+          "bytes": 3164,
+          "sha256": "49a2f3ca1168aec9ba5a08465e269dc3cc9ae1cda20fabd4290163d2e3930875"
+        },
+        {
+          "path": "data/ballots.json",
+          "bytes": 14266,
+          "sha256": "8c6903aa38624a3bad448c9c14e26f26dcd59b23e9d901f2dd22526579a4f17e"
+        },
+        {
+          "path": "data/late_alternative.json",
+          "bytes": 1671,
+          "sha256": "094b0de5950feac7700d8386f6c47563edfa745bad4ef304ef81094d9973eba8"
+        },
+        {
+          "path": "data/import/new_vote.json",
+          "bytes": 1383,
+          "sha256": "a25da42c44b56b0e7b9ba9ab55c67b63eb68953fe5a4fbab5634a08b279c2826"
+        },
+        {
+          "path": "data/import/new_acceptance.json",
+          "bytes": 866,
+          "sha256": "259ad9c6e19d046e2bd06b34ab46453588325bd7ceae03ab1604351c84146a91"
+        },
+        {
+          "path": "baseline_checks/rev.py",
+          "bytes": 807,
+          "sha256": "108361c519a20dff2c09a2817c50ce38cca560da8ca830ca3b1043ee6f588a1c"
+        },
+        {
+          "path": "baseline_checks/vote.py",
+          "bytes": 813,
+          "sha256": "b31d69ebee490c543b48f7be21724019c20c4c38d4f137d038a5bba04bef6d6e"
+        }
+      ],
+      "validity_rule": "二十张封票中 V01–V11 同一整包/边界组合命中，严格过半门槛 11；该决定在第一轮窗口对甲案接手人有效。",
+      "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86"
+    },
+    "correction_chain": [],
+    "named_successor": {
+      "successor_id": "SCR-LIN-01",
+      "name": "林砚",
+      "role": "第一轮当班接手人；甲案 P-LNW@rev-1 具名接收人",
+      "term_id": "CC-LH-22",
+      "window_ids": [
+        "HW-W1"
+      ],
+      "registration_id": "REG-LIN-01",
+      "roster_version": "ROSTER-V1",
+      "registration_digest": "548242a505c31fcc23361674805258bb04c3135aa365f7746846d173fda4d9a6",
+      "contact": "lin-yan@secretariat-fic.invalid",
+      "office": "秘书处交班室 1 号窗"
+    },
+    "window": {
+      "window_id": "HW-W1",
+      "label": "交班第一轮窗口（甲案·旧版已定）",
+      "opens_at": "2026-12-06T09:00:00+08:00",
+      "closes_at": "2026-12-06T12:00:00+08:00"
+    },
+    "attachments": [
+      {
+        "kind": "round_rule",
+        "path": "data/round.json",
+        "label": "当轮规则、固定门槛与修正政策",
+        "bytes": 2156,
+        "sha256": "73b051bde515d567ac8b046c74d668557e50efe746569770a5987bda7719ad47"
+      },
+      {
+        "kind": "proposal_revision",
+        "path": "data/proposals.json",
+        "label": "P-LNW@rev-1 公布组成行",
+        "bytes": 3164,
+        "sha256": "49a2f3ca1168aec9ba5a08465e269dc3cc9ae1cda20fabd4290163d2e3930875"
+      },
+      {
+        "kind": "ballot_ledger",
+        "path": "data/ballots.json",
+        "label": "二十张签名票台账",
+        "bytes": 14266,
+        "sha256": "8c6903aa38624a3bad448c9c14e26f26dcd59b23e9d901f2dd22526579a4f17e"
+      },
+      {
+        "kind": "whole_round_check",
+        "path": "baseline_checks/vote.py",
+        "label": "随仓整轮小测 vote.py：唯一授权修订与 DRN/NLT/WAL 组成行",
+        "bytes": 813,
+        "sha256": "b31d69ebee490c543b48f7be21724019c20c4c38d4f137d038a5bba04bef6d6e"
+      }
+    ],
+    "anti_borrowing_policy": "Same proposal number or identical title is only an index. A certificate may consume only signed ballots and the published round/policy bound to its exact revision/window. Oral endorsements and prior-term consent are never transferable.",
+    "seal_endorsements": [],
+    "certificate_hash": "50c5d174d97194df8f5c93a849eb0b5355363da2a9a3d8d11b12ddf242c652e0",
+    "notary_seal": {
+      "alg": "HMAC-SHA256",
+      "key_ref": "notary_hmac_key",
+      "code": "af558ef80673e197d10e9b75c06120ed2b96683489e09ad0303ec1cbb40ff471"
+    }
+  }
+]

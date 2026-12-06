@@ -1,0 +1,254 @@
+{
+  "proposal_no": "P-LINEAGE-SAME",
+  "title": "同名议案：巷口公共修缮（更正关系矩阵）",
+  "book_dir": "/workspace/out/handover/correction_matrix/book",
+  "certificates": [
+    "HC-LINEAGE-01-ORIGINAL",
+    "HC-LINEAGE-02-REVISION",
+    "HC-LINEAGE-03-WITHDRAWAL",
+    "HC-LINEAGE-04-REISSUE"
+  ],
+  "correction_graph": {
+    "HC-LINEAGE-01-ORIGINAL": [],
+    "HC-LINEAGE-02-REVISION": [
+      "HC-LINEAGE-01-ORIGINAL"
+    ],
+    "HC-LINEAGE-03-WITHDRAWAL": [
+      "HC-LINEAGE-01-ORIGINAL"
+    ],
+    "HC-LINEAGE-04-REISSUE": [
+      "HC-LINEAGE-03-WITHDRAWAL",
+      "HC-LINEAGE-01-ORIGINAL"
+    ]
+  },
+  "ballot_cohorts": {
+    "original": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "revision": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "withdrawal_bound_original": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "reissue": [
+      "N1",
+      "N2",
+      "N3",
+      "N4"
+    ]
+  },
+  "checks": [
+    {
+      "name": "original_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "revision_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "revision_uses_distinct_ballots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawal_collapses_original",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "auth": []
+      }
+    },
+    {
+      "name": "withdrawal_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reissue_cert_verifies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reissue_uses_fresh_cohort_only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reissue_chain_reaches_withdrawal_and_original",
+      "ok": true,
+      "detail": [
+        "HC-LINEAGE-03-WITHDRAWAL",
+        "HC-LINEAGE-01-ORIGINAL"
+      ]
+    },
+    {
+      "name": "oral_claim_never_bound_as_ballot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "matrix_book_chain_pages_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "chain": {
+          "ok": true,
+          "message": "chain ok",
+          "events": 8
+        },
+        "certificates": [
+          {
+            "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-LINEAGE-02-REVISION",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          },
+          {
+            "certificate_id": "HC-LINEAGE-04-REISSUE",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "endorsements": []
+            }
+          }
+        ],
+        "pages": [
+          {
+            "page_id": "PAGE-LINEAGE-01",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-LINEAGE-02",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-LINEAGE-03",
+            "ok": true
+          },
+          {
+            "page_id": "PAGE-LINEAGE-04",
+            "ok": true
+          }
+        ],
+        "volume_seal_ok": null,
+        "volume_problems": []
+      }
+    }
+  ],
+  "all_checks_passed": true,
+  "book_verification": {
+    "ok": true,
+    "chain": {
+      "ok": true,
+      "message": "chain ok",
+      "events": 8
+    },
+    "certificates": [
+      {
+        "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "ok": true,
+        "problems": [],
+        "checks": {
+          "certificate_hash_ok": true,
+          "notary_seal_ok": true,
+          "decision_digest_ok": true,
+          "endorsements": []
+        }
+      },
+      {
+        "certificate_id": "HC-LINEAGE-02-REVISION",
+        "ok": true,
+        "problems": [],
+        "checks": {
+          "certificate_hash_ok": true,
+          "notary_seal_ok": true,
+          "decision_digest_ok": true,
+          "endorsements": []
+        }
+      },
+      {
+        "certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+        "ok": true,
+        "problems": [],
+        "checks": {
+          "certificate_hash_ok": true,
+          "notary_seal_ok": true,
+          "decision_digest_ok": true,
+          "endorsements": []
+        }
+      },
+      {
+        "certificate_id": "HC-LINEAGE-04-REISSUE",
+        "ok": true,
+        "problems": [],
+        "checks": {
+          "certificate_hash_ok": true,
+          "notary_seal_ok": true,
+          "decision_digest_ok": true,
+          "endorsements": []
+        }
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "PAGE-LINEAGE-01",
+        "ok": true
+      },
+      {
+        "page_id": "PAGE-LINEAGE-02",
+        "ok": true
+      },
+      {
+        "page_id": "PAGE-LINEAGE-03",
+        "ok": true
+      },
+      {
+        "page_id": "PAGE-LINEAGE-04",
+        "ok": true
+      }
+    ],
+    "volume_seal_ok": null,
+    "volume_problems": []
+  }
+}

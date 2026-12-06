@@ -1,0 +1,555 @@
+[
+  {
+    "schema": "renovote.named_handover_certificate/v1",
+    "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+    "certificate_kind": "named_handover_decision",
+    "notary_desk_id": "NOTARY-HANDOVER-2184",
+    "shift_id": "HANDOVER-LINEAGE-MATRIX",
+    "issued_at": "2026-12-01T10:00:00+08:00",
+    "agenda_order": 1,
+    "agenda_id": "LM-AG-01",
+    "case_id": "MATRIX-ORIGINAL",
+    "agenda_title": "同名议案：巷口公共修缮（更正关系矩阵）",
+    "decision": {
+      "decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+      "case_id": "MATRIX-ORIGINAL",
+      "agenda_id": "LM-AG-01",
+      "proposal_no": "P-LINEAGE-SAME",
+      "title": "同名议案：巷口公共修缮（更正关系矩阵）",
+      "term_id": "TERM-LINEAGE",
+      "round_id": "HM-LINEAGE-R1",
+      "revision": "rev-1",
+      "status": "effective",
+      "applicable_window_id": "LW-W1",
+      "effective_from": "2026-12-01T10:00:00+08:00",
+      "effective_to": null,
+      "authorization_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+      "composition": [
+        {
+          "item_code": "WAL",
+          "role": "wall_repair",
+          "detail_id": "WAL-ORIG",
+          "detail_name": "围墙修缮明细 WAL-ORIG",
+          "amount_quota": 1000,
+          "unit": "米",
+          "condition_tags": []
+        }
+      ],
+      "approved_total": 1000,
+      "round_budget_cap": 5000,
+      "consent_basis": {
+        "rule": "atomic whole-package strict majority; no cross-ballot item stitching",
+        "valid_ballot_count": 5,
+        "majority_threshold": 3,
+        "support_count": 3,
+        "support_ballot_ids": [
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "pivotal_ballot_ids": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      },
+      "ballot_evidence": [
+        {
+          "ballot_id": "M1",
+          "group_id": "G-M1",
+          "group_name": "更正矩阵签署组 M1",
+          "kind": "direct_package",
+          "signed_at": "2026-12-01T09:00:00+08:00",
+          "ballot_sha256": "0c9f6573d4f938036a411677c6e1f9727fda9c667449e546c7dfab56cc502b50",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "M2",
+          "group_id": "G-M2",
+          "group_name": "更正矩阵签署组 M2",
+          "kind": "direct_package",
+          "signed_at": "2026-12-01T09:00:00+08:00",
+          "ballot_sha256": "d0effc083805ba3bc6a977a3ac885c839f2fba5e3ee2f14889b78318ae5f9309",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "M3",
+          "group_id": "G-M3",
+          "group_name": "更正矩阵签署组 M3",
+          "kind": "direct_package",
+          "signed_at": "2026-12-01T09:00:00+08:00",
+          "ballot_sha256": "b02791a66f9a96f1391b38f6e113699315b1afa99162900858066504bf2d34a8",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "source_evidence": [],
+      "validity_rule": "合成矩阵原始轮：5 票中 M1-M3 命中，严格门槛 3。",
+      "decision_digest": "1fadc2d5f362241c0fd5e792ffe36995bf0d018fde24f970d324a95d4a7889f8"
+    },
+    "correction_chain": [],
+    "named_successor": {
+      "successor_id": "SCR-LM-ONE",
+      "name": "矩阵接手人一",
+      "role": "原始决定具名接收人",
+      "window_ids": [
+        "LW-W1"
+      ],
+      "registration_id": "REG-LM-1",
+      "roster_version": "V1",
+      "contact": "lm1@fic.invalid",
+      "office": "矩阵交班室",
+      "registration_digest": "matrix-registration-digest"
+    },
+    "window": {
+      "window_id": "LW-W1",
+      "label": "原始轮窗口",
+      "opens_at": "2026-12-01T09:00:00+08:00",
+      "closes_at": "2026-12-01T12:00:00+08:00"
+    },
+    "attachments": [],
+    "anti_borrowing_policy": "Same proposal number or identical title is only an index. A certificate may consume only signed ballots and the published round/policy bound to its exact revision/window. Oral endorsements and prior-term consent are never transferable.",
+    "seal_endorsements": [],
+    "certificate_hash": "00661182e63a7e58fafc8e390cfda2ff8747b112cb951d9b25aeb40c4d57eba0",
+    "notary_seal": {
+      "alg": "HMAC-SHA256",
+      "key_ref": "notary_hmac_key",
+      "code": "5a1f1de458e2286a196fdfd33f272ba2e5ee5708111beba68aa6d01f176ab08b"
+    }
+  },
+  {
+    "schema": "renovote.named_handover_certificate/v1",
+    "certificate_id": "HC-LINEAGE-02-REVISION",
+    "certificate_kind": "named_handover_decision",
+    "notary_desk_id": "NOTARY-HANDOVER-2184",
+    "shift_id": "HANDOVER-LINEAGE-MATRIX",
+    "issued_at": "2026-12-02T10:00:00+08:00",
+    "agenda_order": 2,
+    "agenda_id": "LM-AG-02",
+    "case_id": "MATRIX-REVISION",
+    "agenda_title": "同名议案：巷口公共修缮（更正关系矩阵）",
+    "decision": {
+      "decision_id": "AUTH-HM-LINEAGE-R2-P-LINEAGE-SAME@rev-2",
+      "case_id": "MATRIX-REVISION",
+      "agenda_id": "LM-AG-02",
+      "proposal_no": "P-LINEAGE-SAME",
+      "title": "同名议案：巷口公共修缮（更正关系矩阵）",
+      "term_id": "TERM-LINEAGE",
+      "round_id": "HM-LINEAGE-R2",
+      "revision": "rev-2",
+      "status": "effective_revision",
+      "applicable_window_id": "LW-W2",
+      "effective_from": "2026-12-02T09:00:00+08:00",
+      "effective_to": null,
+      "authorization_id": "AUTH-HM-LINEAGE-R2-P-LINEAGE-SAME@rev-2",
+      "composition": [
+        {
+          "item_code": "WAL",
+          "role": "wall_repair",
+          "detail_id": "WAL-REVISED",
+          "detail_name": "围墙修缮明细 WAL-REVISED",
+          "amount_quota": 900,
+          "unit": "米",
+          "condition_tags": []
+        }
+      ],
+      "approved_total": 900,
+      "round_budget_cap": 5000,
+      "consent_basis": {
+        "rule": "atomic whole-package strict majority; no cross-ballot item stitching",
+        "valid_ballot_count": 5,
+        "majority_threshold": 3,
+        "support_count": 4,
+        "support_ballot_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "pivotal_ballot_ids": []
+      },
+      "ballot_evidence": [
+        {
+          "ballot_id": "R1",
+          "group_id": "G-R1",
+          "group_name": "更正矩阵签署组 R1",
+          "kind": "direct_package",
+          "signed_at": "2026-12-02T09:10",
+          "ballot_sha256": "0e8244ed757c5baa9f753e38eb0b6191be528309b42d28e133b290344895b0ed",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "R2",
+          "group_id": "G-R2",
+          "group_name": "更正矩阵签署组 R2",
+          "kind": "direct_package",
+          "signed_at": "2026-12-02T09:11",
+          "ballot_sha256": "43724c794f812eb69c6a15e6acc37e892bcee8e3b7c33717e6faab3a63b182fa",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "R3",
+          "group_id": "G-R3",
+          "group_name": "更正矩阵签署组 R3",
+          "kind": "direct_package",
+          "signed_at": "2026-12-02T09:12",
+          "ballot_sha256": "ce8f23542a5ea71ffa1016d5a6498506164c87bdbdecdade10f247152bdc5982",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "R4",
+          "group_id": "G-R4",
+          "group_name": "更正矩阵签署组 R4",
+          "kind": "direct_package",
+          "signed_at": "2026-12-02T09:13",
+          "ballot_sha256": "f0f76ee1de29330b9d26ef6758a5fe641ee323a981e37ea1adc665eb3e6760c7",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "source_evidence": [],
+      "validity_rule": "改版作为当前修订绑定 R1-R4；不借用原始 M1-M3。",
+      "correction": {
+        "relation": "revision",
+        "predecessor_certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "predecessor_decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+        "predecessor_binding_digest": "1fadc2d5f362241c0fd5e792ffe36995bf0d018fde24f970d324a95d4a7889f8",
+        "change_summary": "WAL-ORIG/1000 改为 WAL-REVISED/900；以第二轮新票 R1-R4 计票。",
+        "no_consent_transfer": true
+      },
+      "decision_digest": "312ee3c472a7908e2f98a2df0b1846ebf922d238345412d8d01fa004c1dae10e"
+    },
+    "correction_chain": [
+      {
+        "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "certificate_hash": "00661182e63a7e58fafc8e390cfda2ff8747b112cb951d9b25aeb40c4d57eba0",
+        "decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+        "proposal_no": "P-LINEAGE-SAME",
+        "revision": "rev-1",
+        "relation": null
+      }
+    ],
+    "named_successor": {
+      "successor_id": "SCR-LM-TWO",
+      "name": "矩阵接手人二",
+      "role": "改版/撤回证书具名接收人",
+      "window_ids": [
+        "LW-W2"
+      ],
+      "registration_id": "REG-LM-2",
+      "roster_version": "V1",
+      "contact": "lm2@fic.invalid",
+      "office": "矩阵交班室",
+      "registration_digest": "matrix-registration-digest"
+    },
+    "window": {
+      "window_id": "LW-W2",
+      "label": "改版/撤回窗口",
+      "opens_at": "2026-12-02T09:00:00+08:00",
+      "closes_at": "2026-12-02T12:00:00+08:00"
+    },
+    "attachments": [],
+    "anti_borrowing_policy": "Same proposal number or identical title is only an index. A certificate may consume only signed ballots and the published round/policy bound to its exact revision/window. Oral endorsements and prior-term consent are never transferable.",
+    "seal_endorsements": [],
+    "certificate_hash": "eebfd8e3c85ed4d493240e12d65c782042f4230e8033782ed28d18608d640436",
+    "notary_seal": {
+      "alg": "HMAC-SHA256",
+      "key_ref": "notary_hmac_key",
+      "code": "a8d47f77816ef4c547b936642399668fcfe17a8b47b77e69d34a669d6561fdde"
+    }
+  },
+  {
+    "schema": "renovote.named_handover_certificate/v1",
+    "certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+    "certificate_kind": "named_handover_decision",
+    "notary_desk_id": "NOTARY-HANDOVER-2184",
+    "shift_id": "HANDOVER-LINEAGE-MATRIX",
+    "issued_at": "2026-12-02T10:00:00+08:00",
+    "agenda_order": 3,
+    "agenda_id": "LM-AG-03",
+    "case_id": "MATRIX-WITHDRAWAL",
+    "agenda_title": "同名议案：巷口公共修缮（更正关系矩阵）",
+    "decision": {
+      "decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1-WITHDRAWN",
+      "case_id": "MATRIX-WITHDRAWAL",
+      "agenda_id": "LM-AG-03",
+      "proposal_no": "P-LINEAGE-SAME",
+      "title": "同名议案：巷口公共修缮（更正关系矩阵）",
+      "term_id": "TERM-LINEAGE",
+      "round_id": "HM-LINEAGE-R1",
+      "revision": "rev-1",
+      "status": "withdrawn_no_longer_effective",
+      "applicable_window_id": "LW-W2",
+      "effective_from": "2026-12-02T09:00:00+08:00",
+      "effective_to": "2026-12-03T09:00:00+08:00",
+      "authorization_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1-WITHDRAWN",
+      "composition": [
+        {
+          "item_code": "WAL",
+          "role": "wall_repair",
+          "detail_id": "WAL-ORIG",
+          "detail_name": "围墙修缮明细 WAL-ORIG",
+          "amount_quota": 1000,
+          "unit": "米",
+          "condition_tags": []
+        }
+      ],
+      "approved_total": 1000,
+      "round_budget_cap": 5000,
+      "consent_basis": {
+        "rule": "撤回突变复核：M3 被撤，固定门槛 3 不随分母缩小；2/3 支持，无授权。",
+        "valid_ballot_count": 4,
+        "majority_threshold": 3,
+        "support_count": 2,
+        "support_ballot_ids": [
+          "M1",
+          "M2"
+        ],
+        "pivotal_ballot_ids": []
+      },
+      "ballot_evidence": [
+        {
+          "ballot_id": "M1",
+          "group_id": "G-M1",
+          "group_name": "更正矩阵签署组 M1",
+          "kind": "direct_package",
+          "signed_at": "2026-12-01T09:00:00+08:00",
+          "ballot_sha256": "0c9f6573d4f938036a411677c6e1f9727fda9c667449e546c7dfab56cc502b50",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "M2",
+          "group_id": "G-M2",
+          "group_name": "更正矩阵签署组 M2",
+          "kind": "direct_package",
+          "signed_at": "2026-12-01T09:00:00+08:00",
+          "ballot_sha256": "d0effc083805ba3bc6a977a3ac885c839f2fba5e3ee2f14889b78318ae5f9309",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "M3",
+          "group_id": "G-M3",
+          "group_name": "更正矩阵签署组 M3",
+          "kind": "direct_package",
+          "signed_at": "2026-12-01T09:00:00+08:00",
+          "ballot_sha256": "b02791a66f9a96f1391b38f6e113699315b1afa99162900858066504bf2d34a8",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "renovote/lineage.py",
+          "sha256": "synthetic-matrix-source"
+        }
+      ],
+      "validity_rule": "撤回突变复核：M3 被撤，固定门槛 3 不随分母缩小；2/3 支持，无授权。",
+      "correction": {
+        "relation": "withdrawal",
+        "predecessor_certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "predecessor_decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+        "predecessor_binding_digest": "1fadc2d5f362241c0fd5e792ffe36995bf0d018fde24f970d324a95d4a7889f8",
+        "withdrawn_ballot_id": "M3",
+        "fixed_threshold": 3,
+        "after_count": 2,
+        "effect": "原始 rev-1 在撤回关键同意后失效；撤回证书仍绑定原票与适用轮次，供查回。"
+      },
+      "decision_digest": "b16182c12d06f223a3823e36eb0ea302fd17a55b21f641ddb414576a8dcbabff"
+    },
+    "correction_chain": [
+      {
+        "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "certificate_hash": "00661182e63a7e58fafc8e390cfda2ff8747b112cb951d9b25aeb40c4d57eba0",
+        "decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+        "proposal_no": "P-LINEAGE-SAME",
+        "revision": "rev-1",
+        "relation": null
+      }
+    ],
+    "named_successor": {
+      "successor_id": "SCR-LM-TWO",
+      "name": "矩阵接手人二",
+      "role": "改版/撤回证书具名接收人",
+      "window_ids": [
+        "LW-W2"
+      ],
+      "registration_id": "REG-LM-2",
+      "roster_version": "V1",
+      "contact": "lm2@fic.invalid",
+      "office": "矩阵交班室",
+      "registration_digest": "matrix-registration-digest"
+    },
+    "window": {
+      "window_id": "LW-W2",
+      "label": "改版/撤回窗口",
+      "opens_at": "2026-12-02T09:00:00+08:00",
+      "closes_at": "2026-12-02T12:00:00+08:00"
+    },
+    "attachments": [],
+    "anti_borrowing_policy": "Same proposal number or identical title is only an index. A certificate may consume only signed ballots and the published round/policy bound to its exact revision/window. Oral endorsements and prior-term consent are never transferable.",
+    "seal_endorsements": [],
+    "certificate_hash": "e8de40a8266fefe2cfa02d6901147c30ab24f88c7eb351c582f70ac714179ff2",
+    "notary_seal": {
+      "alg": "HMAC-SHA256",
+      "key_ref": "notary_hmac_key",
+      "code": "8d239a6fa1f7f377dd3be4781e120a625b167d34cc7db2f2dbb144a43a839841"
+    }
+  },
+  {
+    "schema": "renovote.named_handover_certificate/v1",
+    "certificate_id": "HC-LINEAGE-04-REISSUE",
+    "certificate_kind": "named_handover_decision",
+    "notary_desk_id": "NOTARY-HANDOVER-2184",
+    "shift_id": "HANDOVER-LINEAGE-MATRIX",
+    "issued_at": "2026-12-03T10:00:00+08:00",
+    "agenda_order": 4,
+    "agenda_id": "LM-AG-04",
+    "case_id": "MATRIX-REISSUE",
+    "agenda_title": "同名议案：巷口公共修缮（更正关系矩阵）",
+    "decision": {
+      "decision_id": "AUTH-HM-LINEAGE-R3-P-LINEAGE-SAME@rev-2-reissue",
+      "case_id": "MATRIX-REISSUE",
+      "agenda_id": "LM-AG-04",
+      "proposal_no": "P-LINEAGE-SAME",
+      "title": "同名议案：巷口公共修缮（更正关系矩阵）",
+      "term_id": "TERM-LINEAGE",
+      "round_id": "HM-LINEAGE-R3",
+      "revision": "rev-2-reissue",
+      "status": "effective_reissued",
+      "applicable_window_id": "LW-W3",
+      "effective_from": "2026-12-03T09:00:00+08:00",
+      "effective_to": null,
+      "authorization_id": "AUTH-HM-LINEAGE-R3-P-LINEAGE-SAME@rev-2-reissue",
+      "composition": [
+        {
+          "item_code": "WAL",
+          "role": "wall_repair",
+          "detail_id": "WAL-REISSUED",
+          "detail_name": "围墙修缮明细 WAL-REISSUED",
+          "amount_quota": 1100,
+          "unit": "米",
+          "condition_tags": []
+        }
+      ],
+      "approved_total": 1100,
+      "round_budget_cap": 5000,
+      "consent_basis": {
+        "rule": "atomic whole-package strict majority; no cross-ballot item stitching",
+        "valid_ballot_count": 6,
+        "majority_threshold": 4,
+        "support_count": 4,
+        "support_ballot_ids": [
+          "N1",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "pivotal_ballot_ids": [
+          "N1",
+          "N2",
+          "N3",
+          "N4"
+        ]
+      },
+      "ballot_evidence": [
+        {
+          "ballot_id": "N1",
+          "group_id": "G-N1",
+          "group_name": "更正矩阵签署组 N1",
+          "kind": "direct_package",
+          "signed_at": "2026-12-03T09:10",
+          "ballot_sha256": "c5451a3042b02588af0d6e7d77a40b953758e73065d998d2bd33487b69409461",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "N2",
+          "group_id": "G-N2",
+          "group_name": "更正矩阵签署组 N2",
+          "kind": "direct_package",
+          "signed_at": "2026-12-03T09:11",
+          "ballot_sha256": "7b823d3ca652ae12e9ab3e52353c267a475f3bb19221ad83b92b49cd61701e85",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "N3",
+          "group_id": "G-N3",
+          "group_name": "更正矩阵签署组 N3",
+          "kind": "direct_package",
+          "signed_at": "2026-12-03T09:12",
+          "ballot_sha256": "114d730493c829519d1c3513d5dadd1ed4b2a1ec7819aaf4369b2bbac42e9091",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "ballot_id": "N4",
+          "group_id": "G-N4",
+          "group_name": "更正矩阵签署组 N4",
+          "kind": "direct_package",
+          "signed_at": "2026-12-03T09:13",
+          "ballot_sha256": "3199436b41873116bfc3c74451de7b682424c3d2ff10c9b76843a1bb2376eeeb",
+          "signature_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "source_evidence": [],
+      "validity_rule": "重新签发是新投票事件：6 票门槛 4，N1-N4 恰好通过；旧 M 票不得沿用。",
+      "correction": {
+        "relation": "reissue",
+        "predecessor_certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+        "predecessor_decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1-WITHDRAWN",
+        "predecessor_binding_digest": "b16182c12d06f223a3823e36eb0ea302fd17a55b21f641ddb414576a8dcbabff",
+        "root_original_certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "fresh_ballot_ids": [
+          "N1",
+          "N2",
+          "N3",
+          "N4"
+        ],
+        "no_borrowed_old_consent": true,
+        "effect": "撤回后按新投票事件重新签发；只绑定 N1-N4 与第三窗口。"
+      },
+      "decision_digest": "16dc534aa255479178a8642ccbf472643b4069d37378325256c0a816fca4bb6e"
+    },
+    "correction_chain": [
+      {
+        "certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+        "certificate_hash": "e8de40a8266fefe2cfa02d6901147c30ab24f88c7eb351c582f70ac714179ff2",
+        "decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1-WITHDRAWN",
+        "proposal_no": "P-LINEAGE-SAME",
+        "revision": "rev-1",
+        "relation": "withdrawal"
+      },
+      {
+        "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+        "certificate_hash": "00661182e63a7e58fafc8e390cfda2ff8747b112cb951d9b25aeb40c4d57eba0",
+        "decision_id": "AUTH-HM-LINEAGE-R1-P-LINEAGE-SAME@rev-1",
+        "proposal_no": "P-LINEAGE-SAME",
+        "revision": "rev-1",
+        "relation": null
+      }
+    ],
+    "named_successor": {
+      "successor_id": "SCR-LM-THREE",
+      "name": "矩阵接手人三",
+      "role": "重新签发决定具名接收人",
+      "window_ids": [
+        "LW-W3"
+      ],
+      "registration_id": "REG-LM-3",
+      "roster_version": "V1",
+      "contact": "lm3@fic.invalid",
+      "office": "矩阵交班室",
+      "registration_digest": "matrix-registration-digest"
+    },
+    "window": {
+      "window_id": "LW-W3",
+      "label": "重新签发窗口",
+      "opens_at": "2026-12-03T09:00:00+08:00",
+      "closes_at": "2026-12-03T12:00:00+08:00"
+    },
+    "attachments": [],
+    "anti_borrowing_policy": "Same proposal number or identical title is only an index. A certificate may consume only signed ballots and the published round/policy bound to its exact revision/window. Oral endorsements and prior-term consent are never transferable.",
+    "seal_endorsements": [],
+    "certificate_hash": "e358f6edd62090cf9a6c16277ebafa1f52815e40007645e8ce60e6522f21bcbb",
+    "notary_seal": {
+      "alg": "HMAC-SHA256",
+      "key_ref": "notary_hmac_key",
+      "code": "91486f7ff9b3953149b305b691f3225fdb3e30ef8a238db6add3c7d603085912"
+    }
+  }
+]

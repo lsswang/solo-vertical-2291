@@ -1,0 +1,41 @@
+{
+  "volume_id": "VOL-HANDOVER-2026-12-06",
+  "shift_id": "HANDOVER-2026-12-06",
+  "issued_at": "2026-12-06T16:10:00+08:00",
+  "authorization_mode": "item",
+  "entries": [
+    {
+      "entry_no": 1,
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "certificate_hash": "4c851db98725ecce33390f6da399dfaf0ce35f419f972dbe6ec14adaa7f601d7",
+      "page_id": "PAGE-AG-01-REV-1",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1"
+    },
+    {
+      "entry_no": 2,
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "certificate_hash": "fb3b7e5c38429fa85b33c9a3c2e2b86cb66d2f21e75cc88883ef3d1e9add3702",
+      "page_id": "PAGE-AG-02-REV-2",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2"
+    }
+  ],
+  "volume_root": "3b732396f36a74f484c8aeb1d150936409ed87e5b2000a49b04e9d3d8dde9d0a",
+  "volume_page": {
+    "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+    "kind": "volume_page",
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "html_path": "pages/PAGE-VOL-HANDOVER-2026-12-06.html",
+    "page_hash": "4ac47928add7a91dc97e125997d6d2388a983a02458e49285b502750d9ad4761",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  }
+}

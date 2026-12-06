@@ -6,6 +6,7 @@
 
 ```bash
 ./run_demo.sh                 # 一键全流程（约 1 秒，无第三方依赖）
+./run_handover.sh             # 交班公证台：Git 工作树 + 具名证书 + 册页 + 双窗口印章
 python3 -m renovote.cli demo  # 只跑端到端情景，证据写入 out/
 python3 -m unittest discover -s tests -v
 ```
@@ -223,3 +224,121 @@ run_demo.sh          # 一键复跑
 5. `python3 -m renovote.cli verify-chain --store out/store_main` 与 `--store out/store_late` 校验链完整性。
 
 所有金额单位均为虚构记账单位 CU；密钥与账户提示均为演练用虚构值。
+
+---
+
+## 7. 两届/两轮同名议案交班公证台（新增）
+
+前 6 节解决“离线修缮链上哪一版提案真正获授权、付了什么”；本节解决交班问题：
+
+> 两届委员看到同一提案号/同一标题时，交班文书必须证明**哪一次、哪一轮、哪一修订版、哪些有效票**的决定，而不能凭相同标题或口头补签借用前届同意。
+
+新增实现全部仍只使用 Python 标准库：
+
+| 文件 | 职责 |
+|---|---|
+| `renovote/handover.py` | 具名证书构造/验真、决定绑定 digest、更正链、哈希链交班册账、生效文书与册页、窗口/印章授权、突变试办与总演练 |
+| `renovote/handover_pages.py` | 生成可打印的中文 HTML 证书册页、整册册页和理事会公示页（带哈希与封印码） |
+| `renovote/gitworktree.py` | 创建/复用真实 `git worktree`，在独立工作树中重跑现行计票与随仓小测 |
+| `renovote/lineage.py` | 同号议案“撤回 / 改版 / 重新签发”更正关系矩阵 |
+| `scripts/build_handover_fixtures.py` | 再生成 `data/handover/handover_case.json`（议程顺位、可附文件、接手人名录、窗口、印章） |
+| `tests/test_handover.py` | 12 项交班验收（证书篡改、窗口缺席、附件白名单、印章范围、突变、更正链、Git worktree、CLI 重开） |
+| `run_handover.sh` | 一键复跑：夹具 → 随仓小测 → 全量 29 项测试 → 交班演练 → 新进程校验 → `git worktree list` |
+
+### 7.1 复跑与查询
+
+```bash
+./run_handover.sh
+# 或分步：
+python3 scripts/build_handover_fixtures.py
+python3 -m unittest tests.test_handover -v
+python3 -m renovote.cli handover-demo
+python3 -m renovote.cli handover-verify --book out/handover/shift_whole/book
+python3 -m renovote.cli handover-status --book out/handover/shift_whole/book
+python3 -m renovote.cli handover-verify --book out/handover/shift_item/book
+```
+
+最终总报告 `out/handover/handover_report.json` / `handover_report.md`：**39/39 项检查通过**；全仓测试为旧 17 项 + 交班 12 项 = **29/29 OK**。
+
+### 7.2 给现行计票留的 Git 工作树与随仓小测
+
+演练创建并复用真实 Git 工作树：
+
+```text
+/workspace                          f42eefe (detached HEAD)
+/workspace/worktrees/current-tally  f42eefe [handover/current-tally]
+```
+
+- 工作树内生成 `current_tally_evaluation.json` 与 `CURRENT_TALLY_WORKTREE.md`；
+- 证据写入 `out/handover/git_worktree_evidence.json`，包含 `git worktree list`、HEAD、工作树状态和两个小测的 stdout/rc；
+- 两个随仓小测的实际语义以文件内容为准：
+  - `baseline_checks/vote.py` = **整轮小测**：断言唯一授权为 `P-LNW@rev-1`，组成行恰为 `DRN/NLT/WAL`；
+  - `baseline_checks/rev.py` = **续票/修订小测**：断言 rev-2 实际匹配先为 `V08–V11`，导入 V21 后为 `V08,V09,V10,V11,V21`，直签旧修订票不转移。
+
+### 7.3 本届单一未更改决定与两次突变
+
+试办对象就是现行链上唯一未更改的 `P-LNW@rev-1`：
+
+- 证书：`HC-PILOT-P-LNW-REV1-NAMED`，接收人 `SCR-LIN-01 林砚`（第一轮窗口 `HW-W1`）；
+- 册页：`out/handover/pilot/book/pages/PAGE-PILOT-AG01-REV1.html`；
+- 突变 1：源端仅撤掉关键第 11 票 `V11`，同一封票轮门槛仍固定为 11；计票 `11 → 10`，授权为空。原证书的公证 HMAC、决定 digest、附件哈希和 HTML 册页哈希均不变；
+- 恢复 V11 后重新计票，稳定决定摘要与突变前完全一致（A 的 `decision_digest` 前缀 `46a2fb112478…`）；
+- 突变 2：只改一位接手人 `SCR-LIN-01` 的登记（`ROSTER-V1 → ROSTER-V2-LIN-ONLY`，联系/办公室字段），写入 `out/handover/pilot/successor_registrations.json` 并追加链事件；原证书仍绑定 V1 登记快照且验真，`certificates.json` 文件哈希不变，册页哈希不变。
+
+逐项证据在 `out/handover/pilot/pilot_mutation_checks.json`。
+
+### 7.4 交班日两轮窗口：甲、乙分别领哪版
+
+夹具按议程顺位给出 3 项议程、允许附入的文件类别、各窗口接手人名录和印章授权。实际签发结果（`out/handover/handover_report.md`）：
+
+| 议程 | 窗口/到场人 | 领到的有效决定 | 证书与绑定 |
+|---|---|---|---|
+| AG-01 甲 | `HW-W1`（09:00–12:00）；林砚 `SCR-LIN-01` 只来第一轮 | **`P-LNW@rev-1`** | `HC-HANDOVER-2026-12-06-AG-01-REV-1`；绑定 `V01–V11`、门槛 11、`DRN-L=4200/NLT=1500/WAL=1800` |
+| AG-02 乙 | `HW-W2`（14:00–17:00）；沈续 `SCR-SHEN-02` 只来第二轮 | **`P-LNW@rev-2-AMEND`（修正版）** | `HC-HANDOVER-2026-12-06-AG-02-REV-2`；绑定实际匹配票 `V08,V09,V10,V11,V21`、变更行 `DRN-ALT=4050`、整包 7350 |
+| AG-03 | 无证书接收人 | `P-PAV` 待接 | 虽有合格验收，但仅 `V16,V20` 两票 < 门槛 11，原因码 `NO_MAJORITY_AUTHORIZATION`；不发证、不编入生效文书 |
+
+乙证书的更正关系明确区分两套口径：
+
+- 严格把 rev-2 当新组合：`5/21`，门槛 11，**未达普通过半**，报告不掩盖；
+- 按已公示 `amendment_policy=conditional_boundary` 与 PRE-6：`V08–V11` 的明写边界同意实际沿用，V21 是验签补签；`V01–V07` 七张直签票钉死 `rev-1`，列入 `direct_pinned_not_transferable`；
+- 乙证书沿 `correction.predecessor_certificate_id` / `predecessor_binding_digest` 查回甲的 rev-1 证书。
+
+### 7.5 印章授权选择与完整交班公示
+
+本次实际选择的授权是 **整册章秘书路径**（`out/handover/shift_whole/`）：
+
+- 会务组聘秘书顾全 `SCR-GU-SECRETARY` 持有 `SEAL-WHOLE-HANDOVER`；该章整个班次只授权在 `HW-W2` 使用；
+- 系统先尝试在 `HW-W1` 用整册章，被 `SEAL_WINDOW_NOT_OPEN` 拒绝；随后在 W2 对整册根哈希 `VOL-HANDOVER-2026-12-06` 用整册章封印；
+- 甲、乙仍**分开领取**两张具名证书和两页册页；整册页与理事会公示页汇总全部证书哈希、页哈希和接收人；
+- `out/handover/shift_whole/book/council_complete_handover_notice.html` / `.json` 的结论为
+  `ACCEPTED [WHOLE_VOLUME_SEAL]`，即**可以公示完整交班**；`handover-verify` 校验链、两张证书、三页 HTML 哈希和整册章均 `ok=true`。
+
+同时保留并实跑了 **逐条章对照路径**（`out/handover/shift_item/`）：
+
+- 第一轮章 `SEAL-ITEM-W1` 由当班接手人林砚背书 AG-01；第二轮章 `SEAL-ITEM-W2` 由沈续背书 AG-02；两张证书和各自册页均验真；
+- 但用任一条逐条章调用 `seal_volume` 都会被 `item seals cannot prove complete-volume integrity` 拒绝；
+- 理事会公示结论为 `REJECTED [WHOLE_VOLUME_SEAL_REQUIRED]`，`publication_accepted_by_council=false`。这正对应题设：两人能证明各自条目，却都无权证明整册完整性；理事会完整交班公示只接受整册章。
+
+### 7.6 撤回 / 改版 / 重新签发矩阵
+
+`out/handover/correction_matrix/correction_matrix_report.json` 用同一虚构提案号 `P-LINEAGE-SAME` 生成四张可验证书：
+
+1. `HC-LINEAGE-01-ORIGINAL`：原始 rev-1， cohort `M1–M3`；
+2. `HC-LINEAGE-02-REVISION`：改版 rev-2，独立 cohort `R1–R4`，更正关系 `revision`；
+3. `HC-LINEAGE-03-WITHDRAWAL`：撤掉关键 `M3`，固定门槛 3 下 `2/3` 无授权；撤回证书仍绑定原票与适用轮次，关系 `withdrawal`；
+4. `HC-LINEAGE-04-REISSUE`：撤回后新投票事件，cohort `N1–N4`（6 票门槛 4），关系 `reissue`，链经撤回证书查回原始证书。
+
+所有矩阵证书均通过 HMAC/digest/册页/哈希链校验；重签 cohort 与原始 cohort 不相交，口头主张 `ORAL-MATRIX` 从未进入票证绑定。
+
+### 7.7 下届查询与产物入口
+
+- `handover-status --book out/handover/shift_whole/book` 返回 `accepted_count=2`、`pending_count=1`、每张已接证书的接收人/版本/窗口/册页路径、整册封印和公示状态；
+- `handover-verify` 在新进程中重算证书核心哈希、公证 HMAC、决定 digest、附件 SHA-256、逐条背书、HTML 页哈希、哈希链和整册章；
+- 关键人类可读页：
+  - `out/handover/shift_whole/book/pages/PAGE-AG-01-REV-1.html`（甲证书册页）
+  - `out/handover/shift_whole/book/pages/PAGE-AG-02-REV-2.html`（乙修正证书册页）
+  - `out/handover/shift_whole/book/pages/PAGE-VOL-HANDOVER-2026-12-06.html`（整册册页）
+  - `out/handover/shift_whole/book/council_complete_handover_notice.html`（可公示）
+  - `out/handover/shift_item/book/council_complete_handover_notice.html`（逐条章对照：不可完整公示）
+
+本新增链路与原有付款柜一样使用随仓公开的虚构 HMAC 密钥；所有证书、印章、名册和金额均为离线演练数据。

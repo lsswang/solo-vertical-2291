@@ -1,0 +1,28 @@
+[
+  {
+    "page_id": "PAGE-AG-01-REV-1",
+    "kind": "certificate_page",
+    "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+    "agenda_id": "AG-01",
+    "html_path": "pages/PAGE-AG-01-REV-1.html",
+    "page_hash": "00d5226f94e2d1bb2aa4db4ed6cc0b5c63052c3bf38b3168cc1f2e453ee61fff",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  },
+  {
+    "page_id": "PAGE-AG-02-REV-2",
+    "kind": "certificate_page",
+    "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+    "agenda_id": "AG-02",
+    "html_path": "pages/PAGE-AG-02-REV-2.html",
+    "page_hash": "3b4c33ccdf9380031c8ba63c4644901b299a1a890f84c2a43ccba96bfd3d66cc",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  },
+  {
+    "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+    "kind": "volume_page",
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "html_path": "pages/PAGE-VOL-HANDOVER-2026-12-06.html",
+    "page_hash": "48dc3209558fd145f408c52eef1eb0db6e0ab1a331b5d0f7a4e43a04e43b8d4f",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  }
+]

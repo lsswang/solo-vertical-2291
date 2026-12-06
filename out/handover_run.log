@@ -1,0 +1,438 @@
+== 1/6 重新生成既有修缮链夹具与交班案夹具 ==
+
+$ python3 scripts/build_fixtures.py
+fixtures written to /workspace/data
+ballots: 20 | new vote V21 + new acceptance WR-DRN-ALT-01 written
+
+$ python3 scripts/build_handover_fixtures.py
+handover case written: /workspace/data/handover/handover_case.json
+agenda items: 3 | successors: 3 | seals: 3
+== 2/6 随仓整轮与续票小测（vote.py=整轮；rev.py=修订沿用） ==
+
+$ python3 baseline_checks/vote.py
+P-LNW@rev-1 authorized; only DRN, NLT, and WAL are eligible.
+
+$ python3 baseline_checks/rev.py
+Later lawful vote V21 extends the new branch; pinned votes remain with their revision.
+== 3/6 标准库验收测试（旧 17 项 + 交班 11 项） ==
+
+$ python3 -m unittest discover -s tests -v
+test_approved_quota_lands_per_item_and_headroom_is_locked (test_exercise.FixtureTest.test_approved_quota_lands_per_item_and_headroom_is_locked) ... ok
+test_baseline_tally_and_single_winner (test_exercise.FixtureTest.test_baseline_tally_and_single_winner) ... ok
+test_coalitions_are_disjoint_no_stitching (test_exercise.FixtureTest.test_coalitions_are_disjoint_no_stitching) ... ok
+test_majority_threshold (test_exercise.FixtureTest.test_majority_threshold) ... ok
+test_matching_is_generic_and_not_hardcoded_to_plan_ids (test_exercise.FixtureTest.test_matching_is_generic_and_not_hardcoded_to_plan_ids) ... ok
+test_six_items_and_twenty_ballots (test_exercise.FixtureTest.test_six_items_and_twenty_ballots) ... ok
+test_import_files_are_valid_and_branch_closes (test_exercise.LateBranchTest.test_import_files_are_valid_and_branch_closes) ... ok
+test_every_coalition_vote_is_pivotal (test_exercise.MutationTest.test_every_coalition_vote_is_pivotal) ... ok
+test_withdraw_drn_acceptance_blocks_drn_but_wal_pays (test_exercise.MutationTest.test_withdraw_drn_acceptance_blocks_drn_but_wal_pays) ... ok
+test_withdraw_pivotal_V11_returns_no_authorization (test_exercise.MutationTest.test_withdraw_pivotal_V11_returns_no_authorization) ... ok
+test_cross_item_and_over_quota_blocked (test_exercise.PaymentCabinetTest.test_cross_item_and_over_quota_blocked) ... ok
+test_independent_wal_payment (test_exercise.PaymentCabinetTest.test_independent_wal_payment) ... ok
+test_nlt_pending_acceptance_blocked (test_exercise.PaymentCabinetTest.test_nlt_pending_acceptance_blocked) ... ok
+test_normal_drn_payment_consumes_budget_line (test_exercise.PaymentCabinetTest.test_normal_drn_payment_consumes_budget_line) ... ok
+test_pav_accepted_but_no_authorization (test_exercise.PaymentCabinetTest.test_pav_accepted_but_no_authorization) ... ok
+test_voucher_tamper_evident (test_exercise.PaymentCabinetTest.test_voucher_tamper_evident) ... ok
+test_reopen_store_queries_and_chain (test_exercise.PersistenceQueryTest.test_reopen_store_queries_and_chain) ... ok
+test_revision_withdrawal_reissue_chains_bind_distinct_cohorts (test_handover.CorrectionMatrixTest.test_revision_withdrawal_reissue_chains_bind_distinct_cohorts) ... ok
+test_helper_creates_and_reuses_registered_worktree (test_handover.GitWorktreeHelperTest.test_helper_creates_and_reuses_registered_worktree) ... ok
+test_absent_successor_cannot_receive_other_window_certificate (test_handover.HandoverShiftTest.test_absent_successor_cannot_receive_other_window_certificate) ... ok
+test_attachment_kind_allowlist_is_enforced (test_handover.HandoverShiftTest.test_attachment_kind_allowlist_is_enforced) ... ok
+test_bundled_round_and_continuation_checks_pass (test_handover.HandoverShiftTest.test_bundled_round_and_continuation_checks_pass) ... ok
+test_certificate_tamper_is_detected (test_handover.HandoverShiftTest.test_certificate_tamper_is_detected) ... ok
+test_cli_status_and_verify_reopen_book (test_handover.HandoverShiftTest.test_cli_status_and_verify_reopen_book) ... ok
+test_item_seals_deliver_separate_pages_but_cannot_publish_volume (test_handover.HandoverShiftTest.test_item_seals_deliver_separate_pages_but_cannot_publish_volume) ... ok
+test_seal_kind_and_window_scope_are_enforced (test_handover.HandoverShiftTest.test_seal_kind_and_window_scope_are_enforced) ... ok
+test_whole_mode_delivers_correct_versions_to_correct_windows (test_handover.HandoverShiftTest.test_whole_mode_delivers_correct_versions_to_correct_windows) ... ok
+test_whole_volume_seal_publishes_complete_handover (test_handover.HandoverShiftTest.test_whole_volume_seal_publishes_complete_handover) ... ok
+test_key_vote_and_registry_mutations_do_not_rewrite_original_cert_page (test_handover.PilotMutationTest.test_key_vote_and_registry_mutations_do_not_rewrite_original_cert_page) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.157s
+
+OK
+{
+  "book": "/tmp/renovote-handover-test-2hficrtk/shift_whole/book",
+  "ok": true,
+  "chain": {
+    "ok": true,
+    "message": "chain ok",
+    "events": 7
+  },
+  "certificates": [
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    },
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-AG-01-REV-1",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-AG-02-REV-2",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+      "ok": true
+    }
+  ],
+  "volume_seal_ok": true,
+  "volume_problems": []
+}
+{
+  "book": "/tmp/renovote-handover-test-2hficrtk/shift_whole/book",
+  "shift_id": "HANDOVER-2026-12-06",
+  "accepted_count": 2,
+  "pending_count": 1,
+  "accepted": [
+    {
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "proposal_no": "P-LNW",
+      "revision": "rev-1",
+      "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1",
+      "delivered_at": "2026-12-06T10:30:00+08:00",
+      "page": "pages/PAGE-AG-01-REV-1.html"
+    },
+    {
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "proposal_no": "P-LNW",
+      "revision": "rev-2",
+      "decision_digest": "08f358aa7af8351fab891c3f53b47888f08e3fd27e3466a1ae6548824045b580",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2",
+      "delivered_at": "2026-12-06T15:30:00+08:00",
+      "page": "pages/PAGE-AG-02-REV-2.html"
+    }
+  ],
+  "pending": [
+    {
+      "agenda_order": 3,
+      "agenda_id": "AG-03",
+      "case_id": "PENDING-P-PAV",
+      "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+      "proposal_no": "P-PAV",
+      "revision": "rev-1",
+      "window_id": "HW-W2",
+      "reason_codes": [
+        "NO_MAJORITY_AUTHORIZATION"
+      ],
+      "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+    }
+  ],
+  "complete_volume": {
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+    "whole_volume_sealed": true
+  },
+  "council_notice": {
+    "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+    "publication_accepted_by_council": true,
+    "decision": "ACCEPTED [WHOLE_VOLUME_SEAL]: whole-volume handover seal verifies complete volume"
+  },
+  "chain_ok": true
+}
+== 4/6 交班公证台全演练（Git 工作树、V11/登记突变、甲乙两窗口、整册/逐条章、更正矩阵） ==
+
+$ python3 -m renovote.cli handover-demo
+{
+  "report": "/workspace/out/handover/handover_report.json",
+  "markdown": "/workspace/out/handover/handover_report.md",
+  "all_checks_passed": true,
+  "check_count": 39,
+  "whole_publishable": true,
+  "item_publishable": false,
+  "git_worktree": {
+    "path": "/workspace/worktrees/current-tally",
+    "head": "f42eefe59fd8d2fa1695b02651625db32568d283",
+    "branch": "handover/current-tally",
+    "evidence": "/workspace/out/handover/git_worktree_evidence.json"
+  }
+}
+== 5/6 全新进程重开：校验两本交接册账并查询已接/待接 ==
+
+$ python3 -m renovote.cli handover-verify --book out/handover/shift_whole/book
+{
+  "book": "out/handover/shift_whole/book",
+  "ok": true,
+  "chain": {
+    "ok": true,
+    "message": "chain ok",
+    "events": 7
+  },
+  "certificates": [
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    },
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-AG-01-REV-1",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-AG-02-REV-2",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+      "ok": true
+    }
+  ],
+  "volume_seal_ok": true,
+  "volume_problems": []
+}
+
+$ python3 -m renovote.cli handover-verify --book out/handover/shift_item/book
+{
+  "book": "out/handover/shift_item/book",
+  "ok": true,
+  "chain": {
+    "ok": true,
+    "message": "chain ok",
+    "events": 9
+  },
+  "certificates": [
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": [
+          {
+            "endorsement_id": "END-SEAL-ITEM-W1-HC-HANDOVER-2026-12-06-AG-01-REV-1",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": [
+          {
+            "endorsement_id": "END-SEAL-ITEM-W2-HC-HANDOVER-2026-12-06-AG-02-REV-2",
+            "ok": true
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-AG-01-REV-1",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-AG-02-REV-2",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+      "ok": true
+    }
+  ],
+  "volume_seal_ok": true,
+  "volume_problems": []
+}
+
+$ python3 -m renovote.cli handover-status --book out/handover/shift_whole/book
+{
+  "book": "out/handover/shift_whole/book",
+  "shift_id": "HANDOVER-2026-12-06",
+  "accepted_count": 2,
+  "pending_count": 1,
+  "accepted": [
+    {
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "proposal_no": "P-LNW",
+      "revision": "rev-1",
+      "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1",
+      "delivered_at": "2026-12-06T10:30:00+08:00",
+      "page": "pages/PAGE-AG-01-REV-1.html"
+    },
+    {
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "proposal_no": "P-LNW",
+      "revision": "rev-2",
+      "decision_digest": "08f358aa7af8351fab891c3f53b47888f08e3fd27e3466a1ae6548824045b580",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2",
+      "delivered_at": "2026-12-06T15:30:00+08:00",
+      "page": "pages/PAGE-AG-02-REV-2.html"
+    }
+  ],
+  "pending": [
+    {
+      "agenda_order": 3,
+      "agenda_id": "AG-03",
+      "case_id": "PENDING-P-PAV",
+      "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+      "proposal_no": "P-PAV",
+      "revision": "rev-1",
+      "window_id": "HW-W2",
+      "reason_codes": [
+        "NO_MAJORITY_AUTHORIZATION"
+      ],
+      "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+    }
+  ],
+  "complete_volume": {
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+    "whole_volume_sealed": true
+  },
+  "council_notice": {
+    "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+    "publication_accepted_by_council": true,
+    "decision": "ACCEPTED [WHOLE_VOLUME_SEAL]: whole-volume handover seal verifies complete volume"
+  },
+  "chain_ok": true
+}
+
+$ python3 -m renovote.cli handover-status --book out/handover/shift_item/book
+{
+  "book": "out/handover/shift_item/book",
+  "shift_id": "HANDOVER-2026-12-06",
+  "accepted_count": 2,
+  "pending_count": 1,
+  "accepted": [
+    {
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "proposal_no": "P-LNW",
+      "revision": "rev-1",
+      "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1",
+      "delivered_at": "2026-12-06T10:30:00+08:00",
+      "page": "pages/PAGE-AG-01-REV-1.html"
+    },
+    {
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "proposal_no": "P-LNW",
+      "revision": "rev-2",
+      "decision_digest": "08f358aa7af8351fab891c3f53b47888f08e3fd27e3466a1ae6548824045b580",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2",
+      "delivered_at": "2026-12-06T15:30:00+08:00",
+      "page": "pages/PAGE-AG-02-REV-2.html"
+    }
+  ],
+  "pending": [
+    {
+      "agenda_order": 3,
+      "agenda_id": "AG-03",
+      "case_id": "PENDING-P-PAV",
+      "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+      "proposal_no": "P-PAV",
+      "revision": "rev-1",
+      "window_id": "HW-W2",
+      "reason_codes": [
+        "NO_MAJORITY_AUTHORIZATION"
+      ],
+      "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+    }
+  ],
+  "complete_volume": {
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "volume_root": "3b732396f36a74f484c8aeb1d150936409ed87e5b2000a49b04e9d3d8dde9d0a",
+    "whole_volume_sealed": false
+  },
+  "council_notice": {
+    "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+    "publication_accepted_by_council": false,
+    "decision": "REJECTED [WHOLE_VOLUME_SEAL_REQUIRED]: council complete handover publication requires the whole-volume seal; separate item seals prove only their own entries"
+  },
+  "chain_ok": true
+}
+== 6/6 当前计票 Git 工作树 ==
+
+$ git worktree list
+/workspace                          f42eefe (detached HEAD)
+/workspace/worktrees/current-tally  f42eefe [handover/current-tally]
+
+全部完成。完整日志：out/handover_run.log
+关键报告：out/handover/handover_report.json、out/handover/handover_report.md
+整册公示页：out/handover/shift_whole/book/council_complete_handover_notice.html
+逐条章对照：out/handover/shift_item/book/council_complete_handover_notice.html

@@ -1,0 +1,65 @@
+{
+  "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+  "issued_at": "2026-12-06T16:10:00+08:00",
+  "shift_id": "HANDOVER-2026-12-06",
+  "volume_id": "VOL-HANDOVER-2026-12-06",
+  "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+  "volume_page": "pages/PAGE-VOL-HANDOVER-2026-12-06.html",
+  "authorization_mode": "whole",
+  "accepted": [
+    {
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1",
+      "page_path": "pages/PAGE-AG-01-REV-1.html",
+      "proposal_no": "P-LNW",
+      "revision": "rev-1"
+    },
+    {
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2",
+      "page_path": "pages/PAGE-AG-02-REV-2.html",
+      "proposal_no": "P-LNW",
+      "revision": "rev-2"
+    }
+  ],
+  "pending": [
+    {
+      "agenda_order": 3,
+      "agenda_id": "AG-03",
+      "case_id": "PENDING-P-PAV",
+      "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+      "proposal_no": "P-PAV",
+      "revision": "rev-1",
+      "window_id": "HW-W2",
+      "reason_codes": [
+        "NO_MAJORITY_AUTHORIZATION"
+      ],
+      "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+    }
+  ],
+  "whole_volume_seal": {
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "shift_id": "HANDOVER-2026-12-06",
+    "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+    "seal_id": "SEAL-WHOLE-HANDOVER",
+    "seal_text": "整册交班章",
+    "holder_id": "SCR-GU-SECRETARY",
+    "window_id": "HW-W2",
+    "issued_at": "2026-12-06T16:10:00+08:00",
+    "seal_code": "129d9d4dd8f5c9c975786838561096826ee0f7f8b1c3d6892ba2eac9033ab044"
+  },
+  "publication_accepted_by_council": true,
+  "publication_decision": "ACCEPTED [WHOLE_VOLUME_SEAL]: whole-volume handover seal verifies complete volume",
+  "reason_codes": [],
+  "notice_page_path": "council_complete_handover_notice.html"
+}

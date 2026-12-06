@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .demo import run_all
 from .engine import evaluate_round
+from .handover import HandoverBook, load_handover_case, run_handover_demo
 from .late import load_imported_ballot, load_imported_work_record, run_late_branch
 from .repository import DEFAULT_DATA_DIR, DEFAULT_OUT_DIR, DataBundle, dump_json, load_json
 from .store import Store
@@ -149,6 +150,35 @@ def cmd_import_acceptance(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_handover_demo(args: argparse.Namespace) -> int:
+    modes = ("whole", "item") if args.seal_mode == "both" else (args.seal_mode,)
+    report = run_handover_demo(args.data, args.out, modes=modes)
+    _print_json({
+        "report": str(Path(args.out) / "handover_report.json"),
+        "markdown": str(Path(args.out) / "handover_report.md"),
+        "all_checks_passed": report["all_checks_passed"],
+        "check_count": len(report["checks"]),
+        "whole_publishable": report.get("shift_whole", {}).get("council_notice", {}).get("publishable"),
+        "item_publishable": report.get("shift_item", {}).get("council_notice", {}).get("publishable"),
+        "git_worktree": report["git_worktree"],
+    })
+    return 0 if report["all_checks_passed"] else 1
+
+
+def cmd_handover_status(args: argparse.Namespace) -> int:
+    status = HandoverBook(args.book).status_report()
+    _print_json(status)
+    return 0 if status["chain_ok"] else 1
+
+
+def cmd_handover_verify(args: argparse.Namespace) -> int:
+    case = load_handover_case(args.data)
+    repo_root = Path(args.data).resolve().parent
+    result = HandoverBook(args.book).verify_book(case, repo_root=repo_root)
+    _print_json({"book": args.book, **result})
+    return 0 if result["ok"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="renovote", description="街坊修缮成套授权与付款柜复核")
     p.add_argument("--data", default=str(DEFAULT_DATA_DIR), help="数据目录（默认 data/）")
@@ -191,6 +221,20 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--file", required=True, help="如 data/import/new_acceptance.json")
     sp.add_argument("--store", default=str(DEFAULT_OUT_DIR / "store_imports"))
     sp.set_defaults(func=cmd_import_acceptance)
+
+    sp = sub.add_parser("handover-demo", help="两届/两轮具名交接证书、册页、突变与印章授权全演练")
+    sp.add_argument("--out", default=str(DEFAULT_OUT_DIR / "handover"))
+    sp.add_argument("--seal-mode", choices=["both", "whole", "item"], default="both",
+                   help="实际签发授权：whole=整册章秘书；item=两轮逐条章；both=整册实办+逐条对照")
+    sp.set_defaults(func=cmd_handover_demo)
+
+    sp = sub.add_parser("handover-status", help="重开交接册账：查询已接/待接、整册与公示状态")
+    sp.add_argument("--book", default=str(DEFAULT_OUT_DIR / "handover" / "shift_whole" / "book"))
+    sp.set_defaults(func=cmd_handover_status)
+
+    sp = sub.add_parser("handover-verify", help="校验交接册账链、证书封印、册页哈希与整册章")
+    sp.add_argument("--book", default=str(DEFAULT_OUT_DIR / "handover" / "shift_whole" / "book"))
+    sp.set_defaults(func=cmd_handover_verify)
     return p
 
 

@@ -1,9 +1,13 @@
-== 1/5 重新生成确定性夹具（二十张票 + 六个工项 + 导入文件） ==
+== 1/5 重新生成确定性夹具（二十张票 + 六个工项 + 导入文件 + 交班案） ==
 
 $ python3 scripts/build_fixtures.py
 fixtures written to /workspace/data
 ballots: 20 | new vote V21 + new acceptance WR-DRN-ALT-01 written
-== 2/5 标准库验收测试（17 项） ==
+
+$ python3 scripts/build_handover_fixtures.py
+handover case written: /workspace/data/handover/handover_case.json
+agenda items: 3 | successors: 3 | seals: 3
+== 2/5 标准库验收测试（原练习 17 项 + 交班公证台 12 项） ==
 
 $ python3 -m unittest discover -s tests -v
 test_approved_quota_lands_per_item_and_headroom_is_locked (test_exercise.FixtureTest.test_approved_quota_lands_per_item_and_headroom_is_locked) ... ok
@@ -23,11 +27,136 @@ test_normal_drn_payment_consumes_budget_line (test_exercise.PaymentCabinetTest.t
 test_pav_accepted_but_no_authorization (test_exercise.PaymentCabinetTest.test_pav_accepted_but_no_authorization) ... ok
 test_voucher_tamper_evident (test_exercise.PaymentCabinetTest.test_voucher_tamper_evident) ... ok
 test_reopen_store_queries_and_chain (test_exercise.PersistenceQueryTest.test_reopen_store_queries_and_chain) ... ok
+test_revision_withdrawal_reissue_chains_bind_distinct_cohorts (test_handover.CorrectionMatrixTest.test_revision_withdrawal_reissue_chains_bind_distinct_cohorts) ... ok
+test_helper_creates_and_reuses_registered_worktree (test_handover.GitWorktreeHelperTest.test_helper_creates_and_reuses_registered_worktree) ... ok
+test_absent_successor_cannot_receive_other_window_certificate (test_handover.HandoverShiftTest.test_absent_successor_cannot_receive_other_window_certificate) ... ok
+test_attachment_kind_allowlist_is_enforced (test_handover.HandoverShiftTest.test_attachment_kind_allowlist_is_enforced) ... ok
+test_bundled_round_and_continuation_checks_pass (test_handover.HandoverShiftTest.test_bundled_round_and_continuation_checks_pass) ... ok
+test_certificate_tamper_is_detected (test_handover.HandoverShiftTest.test_certificate_tamper_is_detected) ... ok
+test_cli_status_and_verify_reopen_book (test_handover.HandoverShiftTest.test_cli_status_and_verify_reopen_book) ... ok
+test_item_seals_deliver_separate_pages_but_cannot_publish_volume (test_handover.HandoverShiftTest.test_item_seals_deliver_separate_pages_but_cannot_publish_volume) ... ok
+test_seal_kind_and_window_scope_are_enforced (test_handover.HandoverShiftTest.test_seal_kind_and_window_scope_are_enforced) ... ok
+test_whole_mode_delivers_correct_versions_to_correct_windows (test_handover.HandoverShiftTest.test_whole_mode_delivers_correct_versions_to_correct_windows) ... ok
+test_whole_volume_seal_publishes_complete_handover (test_handover.HandoverShiftTest.test_whole_volume_seal_publishes_complete_handover) ... ok
+test_key_vote_and_registry_mutations_do_not_rewrite_original_cert_page (test_handover.PilotMutationTest.test_key_vote_and_registry_mutations_do_not_rewrite_original_cert_page) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.097s
+Ran 29 tests in 0.157s
 
 OK
+{
+  "book": "/tmp/renovote-handover-test-lh6mgif6/shift_whole/book",
+  "ok": true,
+  "chain": {
+    "ok": true,
+    "message": "chain ok",
+    "events": 7
+  },
+  "certificates": [
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    },
+    {
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-AG-01-REV-1",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-AG-02-REV-2",
+      "ok": true
+    },
+    {
+      "page_id": "PAGE-VOL-HANDOVER-2026-12-06",
+      "ok": true
+    }
+  ],
+  "volume_seal_ok": true,
+  "volume_problems": []
+}
+{
+  "book": "/tmp/renovote-handover-test-lh6mgif6/shift_whole/book",
+  "shift_id": "HANDOVER-2026-12-06",
+  "accepted_count": 2,
+  "pending_count": 1,
+  "accepted": [
+    {
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "proposal_no": "P-LNW",
+      "revision": "rev-1",
+      "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1",
+      "delivered_at": "2026-12-06T10:30:00+08:00",
+      "page": "pages/PAGE-AG-01-REV-1.html"
+    },
+    {
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "proposal_no": "P-LNW",
+      "revision": "rev-2",
+      "decision_digest": "08f358aa7af8351fab891c3f53b47888f08e3fd27e3466a1ae6548824045b580",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2",
+      "delivered_at": "2026-12-06T15:30:00+08:00",
+      "page": "pages/PAGE-AG-02-REV-2.html"
+    }
+  ],
+  "pending": [
+    {
+      "agenda_order": 3,
+      "agenda_id": "AG-03",
+      "case_id": "PENDING-P-PAV",
+      "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+      "proposal_no": "P-PAV",
+      "revision": "rev-1",
+      "window_id": "HW-W2",
+      "reason_codes": [
+        "NO_MAJORITY_AUTHORIZATION"
+      ],
+      "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+    }
+  ],
+  "complete_volume": {
+    "volume_id": "VOL-HANDOVER-2026-12-06",
+    "volume_root": "c9393104b27e955ba3a78d5e4615f259603917e12251dd1ffdffcb0b60360755",
+    "whole_volume_sealed": true
+  },
+  "council_notice": {
+    "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+    "publication_accepted_by_council": true,
+    "decision": "ACCEPTED [WHOLE_VOLUME_SEAL]: whole-volume handover seal verifies complete volume"
+  },
+  "chain_ok": true
+}
 == 3/5 端到端情景演练（53 项判定，写出 out/ 证据） ==
 
 $ python3 -m renovote.cli demo
@@ -107,7 +236,7 @@ $ python3 -m renovote.cli query --proposal P-LNW --store out/store_main
       "proposal_no": "P-LNW",
       "revision": "rev-1",
       "title": "左排水 + 夜灯 + 围墙修缮 成套包（封票前公布整包）",
-      "issued_at": "2026-12-04T15:36:58+00:00",
+      "issued_at": "2026-12-06T04:43:19+00:00",
       "status": "authorized",
       "consent_basis": {
         "rule": "atomic whole-package strict majority; no cross-ballot item stitching",
@@ -240,10 +369,10 @@ $ python3 -m renovote.cli query --proposal P-LNW --store out/store_main
         "consumed": 4200,
         "remaining_after": 0
       },
-      "issued_at": "2026-12-04T15:36:58+00:00",
+      "issued_at": "2026-12-06T04:43:19+00:00",
       "cabinet_no": "PAY-CAB-2184",
-      "voucher_hash": "0b0154b114e7c8bb2832999cfa2397327d6b0b25cb1854caeb2ff5ccab4516a9",
-      "verify_code": "2afd6515d7aa886798f1"
+      "voucher_hash": "ae1cc6f17500ef882a706b2d3e95598741f925214c522b5e386ee4686efe808c",
+      "verify_code": "618cef62597db2786c5e"
     },
     {
       "voucher_no": "RCPT-2026-0002",
@@ -284,10 +413,10 @@ $ python3 -m renovote.cli query --proposal P-LNW --store out/store_main
         "consumed": 1800,
         "remaining_after": 0
       },
-      "issued_at": "2026-12-04T15:36:58+00:00",
+      "issued_at": "2026-12-06T04:43:19+00:00",
       "cabinet_no": "PAY-CAB-2184",
-      "voucher_hash": "2c9e0c6a6991d8beadc0dd83e78b0db31b634e7bbaf7d66e40445883873e6eb9",
-      "verify_code": "edb7f7bcec7a0b864060"
+      "voucher_hash": "0aca3d22e0627ba6c3dbc491218c981d08a44c346d32fd3563882fe61bdfef29",
+      "verify_code": "86caebbbcc1fcf433b71"
     }
   ],
   "consumptions": [
@@ -313,7 +442,7 @@ $ python3 -m renovote.cli query --proposal P-LNW --store out/store_main
     }
   ],
   "total_paid": 6000,
-  "chain_head": "6910703f16e225e58bab8ed4f96a539bd4bc76b789108b672bdf0b49475132de"
+  "chain_head": "d553a3eb6e7ce2e994297f13e82af96a958176c8a03e7bc315f2a938ea8d89d4"
 }
 
 $ python3 -m renovote.cli query --receipt RCPT-2026-0001 --store out/store_main
@@ -362,10 +491,10 @@ $ python3 -m renovote.cli query --receipt RCPT-2026-0001 --store out/store_main
       "consumed": 4200,
       "remaining_after": 0
     },
-    "issued_at": "2026-12-04T15:36:58+00:00",
+    "issued_at": "2026-12-06T04:43:19+00:00",
     "cabinet_no": "PAY-CAB-2184",
-    "voucher_hash": "0b0154b114e7c8bb2832999cfa2397327d6b0b25cb1854caeb2ff5ccab4516a9",
-    "verify_code": "2afd6515d7aa886798f1"
+    "voucher_hash": "ae1cc6f17500ef882a706b2d3e95598741f925214c522b5e386ee4686efe808c",
+    "verify_code": "618cef62597db2786c5e"
   },
   "seal_verification": {
     "ok": true,
@@ -419,10 +548,10 @@ $ python3 -m renovote.cli query --receipt RCPT-2026-0002 --store out/store_main
       "consumed": 1800,
       "remaining_after": 0
     },
-    "issued_at": "2026-12-04T15:36:58+00:00",
+    "issued_at": "2026-12-06T04:43:19+00:00",
     "cabinet_no": "PAY-CAB-2184",
-    "voucher_hash": "2c9e0c6a6991d8beadc0dd83e78b0db31b634e7bbaf7d66e40445883873e6eb9",
-    "verify_code": "edb7f7bcec7a0b864060"
+    "voucher_hash": "0aca3d22e0627ba6c3dbc491218c981d08a44c346d32fd3563882fe61bdfef29",
+    "verify_code": "86caebbbcc1fcf433b71"
   },
   "seal_verification": {
     "ok": true,
@@ -476,10 +605,10 @@ $ python3 -m renovote.cli query --payee PAYEE-002 --store out/store_main
         "consumed": 1800,
         "remaining_after": 0
       },
-      "issued_at": "2026-12-04T15:36:58+00:00",
+      "issued_at": "2026-12-06T04:43:19+00:00",
       "cabinet_no": "PAY-CAB-2184",
-      "voucher_hash": "2c9e0c6a6991d8beadc0dd83e78b0db31b634e7bbaf7d66e40445883873e6eb9",
-      "verify_code": "edb7f7bcec7a0b864060"
+      "voucher_hash": "0aca3d22e0627ba6c3dbc491218c981d08a44c346d32fd3563882fe61bdfef29",
+      "verify_code": "86caebbbcc1fcf433b71"
     }
   ],
   "total_paid": 1800
@@ -539,10 +668,10 @@ $ python3 -m renovote.cli query --receipt RCPT-LATE-2026-0001 --store out/store_
       "consumed": 4050,
       "remaining_after": 0
     },
-    "issued_at": "2026-12-04T15:36:58+00:00",
+    "issued_at": "2026-12-06T04:43:19+00:00",
     "cabinet_no": "PAY-CAB-2184",
-    "voucher_hash": "373d3765a2c31cc04b2736e4b51addb7738c8217f8d80f775dd31c7682d02243",
-    "verify_code": "08ba0c1546ff29ea6d8e"
+    "voucher_hash": "acad3e794c1224f155c58b36996bbc0d1a03b21f79915878b5478cb7e07a2100",
+    "verify_code": "347d8c65f42fbf2dae5e"
   },
   "seal_verification": {
     "ok": true,

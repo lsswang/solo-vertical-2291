@@ -1,0 +1,38 @@
+[
+  {
+    "successor_id": "SCR-LM-ONE",
+    "name": "矩阵接手人一",
+    "role": "原始决定具名接收人",
+    "window_ids": [
+      "LW-W1"
+    ],
+    "registration_id": "REG-LM-1",
+    "roster_version": "V1",
+    "contact": "lm1@fic.invalid",
+    "office": "矩阵交班室"
+  },
+  {
+    "successor_id": "SCR-LM-TWO",
+    "name": "矩阵接手人二",
+    "role": "改版/撤回证书具名接收人",
+    "window_ids": [
+      "LW-W2"
+    ],
+    "registration_id": "REG-LM-2",
+    "roster_version": "V1",
+    "contact": "lm2@fic.invalid",
+    "office": "矩阵交班室"
+  },
+  {
+    "successor_id": "SCR-LM-THREE",
+    "name": "矩阵接手人三",
+    "role": "重新签发决定具名接收人",
+    "window_ids": [
+      "LW-W3"
+    ],
+    "registration_id": "REG-LM-3",
+    "roster_version": "V1",
+    "contact": "lm3@fic.invalid",
+    "office": "矩阵交班室"
+  }
+]

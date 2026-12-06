@@ -1,0 +1,38 @@
+[
+  {
+    "page_id": "PAGE-LINEAGE-01",
+    "kind": "certificate_page",
+    "certificate_id": "HC-LINEAGE-01-ORIGINAL",
+    "agenda_id": "LM-AG-01",
+    "html_path": "pages/PAGE-LINEAGE-01.html",
+    "page_hash": "05d1f3019850db0176383fdd6f754453298108a45a48e90ab72dca64be38f412",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  },
+  {
+    "page_id": "PAGE-LINEAGE-02",
+    "kind": "certificate_page",
+    "certificate_id": "HC-LINEAGE-02-REVISION",
+    "agenda_id": "LM-AG-02",
+    "html_path": "pages/PAGE-LINEAGE-02.html",
+    "page_hash": "298a4e90b52bbbc78f7545763fadbfa1694112ff492514b397dc768bb85c3f67",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  },
+  {
+    "page_id": "PAGE-LINEAGE-03",
+    "kind": "certificate_page",
+    "certificate_id": "HC-LINEAGE-03-WITHDRAWAL",
+    "agenda_id": "LM-AG-03",
+    "html_path": "pages/PAGE-LINEAGE-03.html",
+    "page_hash": "179ad839a734dfd29160bdc3eeaf0e2ed44b0375325ca741ae07306b069c341d",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  },
+  {
+    "page_id": "PAGE-LINEAGE-04",
+    "kind": "certificate_page",
+    "certificate_id": "HC-LINEAGE-04-REISSUE",
+    "agenda_id": "LM-AG-04",
+    "html_path": "pages/PAGE-LINEAGE-04.html",
+    "page_hash": "cd310e397d0c71970b2b27c830e90598fa543529b5150a6427a2e9c78c3d8883",
+    "generated_at": "2026-12-06T04:43:00+00:00"
+  }
+]

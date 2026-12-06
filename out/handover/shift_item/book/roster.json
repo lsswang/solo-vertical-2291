@@ -1,0 +1,44 @@
+[
+  {
+    "successor_id": "SCR-LIN-01",
+    "name": "林砚",
+    "role": "第一轮当班接手人；甲案 P-LNW@rev-1 具名接收人",
+    "term_id": "CC-LH-22",
+    "window_ids": [
+      "HW-W1"
+    ],
+    "registration_id": "REG-LIN-01",
+    "roster_version": "ROSTER-V1",
+    "contact": "lin-yan@secretariat-fic.invalid",
+    "office": "秘书处交班室 1 号窗",
+    "attendance_note": "只来第一轮窗口，不参加第二轮领取。"
+  },
+  {
+    "successor_id": "SCR-SHEN-02",
+    "name": "沈续",
+    "role": "第二轮当班接手人；乙案 P-LNW@rev-2 修正卷具名接收人",
+    "term_id": "CC-LH-22",
+    "window_ids": [
+      "HW-W2"
+    ],
+    "registration_id": "REG-SHEN-02",
+    "roster_version": "ROSTER-V1",
+    "contact": "shen-xu@secretariat-fic.invalid",
+    "office": "秘书处交班室 2 号窗",
+    "attendance_note": "只来第二轮窗口，只接收修正版而非旧 rev-1。"
+  },
+  {
+    "successor_id": "SCR-GU-SECRETARY",
+    "name": "顾全",
+    "role": "会务组秘书；受聘持有整册交班章",
+    "term_id": "CC-LH-22",
+    "window_ids": [
+      "HW-W2"
+    ],
+    "registration_id": "REG-GU-01",
+    "roster_version": "ROSTER-V1",
+    "contact": "gu-quan@affairs-fic.invalid",
+    "office": "会务组公证台",
+    "attendance_note": "整册章整个班次仅授权在 HW-W2 使用一次完整封印。"
+  }
+]

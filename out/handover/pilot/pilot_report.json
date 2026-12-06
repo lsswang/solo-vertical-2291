@@ -1,0 +1,232 @@
+{
+  "pilot": "current_single_unchanged_P-LNW_rev1",
+  "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+  "certificate_path": "/workspace/out/handover/pilot/book/certificates.json",
+  "page_path": "/workspace/out/handover/pilot/book/pages/PAGE-PILOT-AG01-REV1.html",
+  "registrations_path": "/workspace/out/handover/pilot/successor_registrations.json",
+  "source_mutation": {
+    "withdrawn_ballot_id": "V11",
+    "threshold_fixed": 11,
+    "minus_count": 10,
+    "minus_authorized_keys": [],
+    "restored_support_count": 11,
+    "decision_digest_unchanged_after_restore": true
+  },
+  "registry_mutation": {
+    "changed_successor_id": "SCR-LIN-01",
+    "changed_rows": [
+      {
+        "successor_id": "SCR-LIN-01",
+        "diffs": {
+          "contact": [
+            "lin-yan@secretariat-fic.invalid",
+            "lin-yan.updated@handover-secretariat.invalid"
+          ],
+          "roster_version": [
+            "ROSTER-V1",
+            "ROSTER-V2-LIN-ONLY"
+          ],
+          "registration_digest": [
+            "548242a505c31fcc23361674805258bb04c3135aa365f7746846d173fda4d9a6",
+            "86f2e5d00b3e06390b478c427a2db167903df497948c4dc355a39b72706a093a"
+          ],
+          "updated_at": [
+            "2026-12-06T08:30:00+08:00",
+            "2026-12-06T11:20:00+08:00"
+          ],
+          "office": [
+            "秘书处交班室 1 号窗",
+            "秘书处交班室 1 号窗（登记更正）"
+          ]
+        }
+      }
+    ]
+  },
+  "certificate_verification": {
+    "initial": {
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    },
+    "after_vote_loss": {
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    },
+    "after_registry_change": {
+      "ok": true,
+      "problems": [],
+      "checks": {
+        "certificate_hash_ok": true,
+        "notary_seal_ok": true,
+        "decision_digest_ok": true,
+        "attachments_ok": true,
+        "endorsements": []
+      }
+    }
+  },
+  "page_and_file_hashes": {
+    "page_hash": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+    "page_file_sha256_after_all_mutations": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+    "certificates_json_sha256_before": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4",
+    "certificates_json_sha256_after": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4"
+  },
+  "book_verification": {
+    "ok": true,
+    "chain": {
+      "ok": true,
+      "message": "chain ok",
+      "events": 4
+    },
+    "certificates": [
+      {
+        "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+        "ok": true,
+        "problems": [],
+        "checks": {
+          "certificate_hash_ok": true,
+          "notary_seal_ok": true,
+          "decision_digest_ok": true,
+          "attachments_ok": true,
+          "endorsements": []
+        }
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "PAGE-PILOT-AG01-REV1",
+        "ok": true
+      }
+    ],
+    "volume_seal_ok": null,
+    "volume_problems": []
+  },
+  "checks": [
+    {
+      "name": "pilot_initial_certificate_verifies",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "minus_V11_count_is_10_and_no_authorization",
+      "ok": true,
+      "detail": {
+        "count": 10,
+        "authorizations": []
+      }
+    },
+    {
+      "name": "original_certificate_survives_source_vote_loss",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ledger_page_unchanged_by_source_mutation",
+      "ok": true,
+      "detail": {
+        "before": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+        "after_vote_loss": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3",
+        "after_registry": "f7e4edcd7d733e0a56f2c415f5fa927c2d66b5aad01ecc3e2b5c5c12c61e99f3"
+      }
+    },
+    {
+      "name": "restored_key_consent_recovers_same_decision_digest",
+      "ok": true,
+      "detail": {
+        "original": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86",
+        "restored": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86"
+      }
+    },
+    {
+      "name": "exactly_one_successor_registration_changed",
+      "ok": true,
+      "detail": [
+        {
+          "successor_id": "SCR-LIN-01",
+          "diffs": {
+            "contact": [
+              "lin-yan@secretariat-fic.invalid",
+              "lin-yan.updated@handover-secretariat.invalid"
+            ],
+            "roster_version": [
+              "ROSTER-V1",
+              "ROSTER-V2-LIN-ONLY"
+            ],
+            "registration_digest": [
+              "548242a505c31fcc23361674805258bb04c3135aa365f7746846d173fda4d9a6",
+              "86f2e5d00b3e06390b478c427a2db167903df497948c4dc355a39b72706a093a"
+            ],
+            "updated_at": [
+              "2026-12-06T08:30:00+08:00",
+              "2026-12-06T11:20:00+08:00"
+            ],
+            "office": [
+              "秘书处交班室 1 号窗",
+              "秘书处交班室 1 号窗（登记更正）"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "original_certificate_still_verifies_after_registry_edit",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "certificate_file_unchanged_after_registry_edit",
+      "ok": true,
+      "detail": {
+        "before": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4",
+        "after": "22a91a92e6e2b0544811b27700b427ee3f862043fe524980dc853b71ad3d74f4"
+      }
+    },
+    {
+      "name": "pilot_book_chain_and_pages_verify",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "chain": {
+          "ok": true,
+          "message": "chain ok",
+          "events": 4
+        },
+        "certificates": [
+          {
+            "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+            "ok": true,
+            "problems": [],
+            "checks": {
+              "certificate_hash_ok": true,
+              "notary_seal_ok": true,
+              "decision_digest_ok": true,
+              "attachments_ok": true,
+              "endorsements": []
+            }
+          }
+        ],
+        "pages": [
+          {
+            "page_id": "PAGE-PILOT-AG01-REV1",
+            "ok": true
+          }
+        ],
+        "volume_seal_ok": null,
+        "volume_problems": []
+      }
+    }
+  ],
+  "all_checks_passed": true
+}

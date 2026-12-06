@@ -1,0 +1,27 @@
+[
+  {
+    "instrument_id": "GAZETTE-PILOT-CURRENT-ISSUE-01",
+    "instrument_title": "本届单一未更改决定·试办生效文书（第 01 期）",
+    "shift_id": "HANDOVER-2026-12-06",
+    "issued_at": "2026-12-06T10:30:00+08:00",
+    "entries": [
+      {
+        "entry_no": 1,
+        "agenda_order": 1,
+        "agenda_id": "AG-01",
+        "case_id": "JIA-PLNW-REV1",
+        "certificate_id": "HC-PILOT-P-LNW-REV1-NAMED",
+        "certificate_hash": "50c5d174d97194df8f5c93a849eb0b5355363da2a9a3d8d11b12ddf242c652e0",
+        "page_id": "PAGE-PILOT-AG01-REV1",
+        "page_path": "pages/PAGE-PILOT-AG01-REV1.html",
+        "successor_id": "SCR-LIN-01",
+        "successor_name": "林砚",
+        "window_id": "HW-W1",
+        "decision": "P-LNW@rev-1",
+        "decision_digest": "46a2fb1124788ddcece22ff68d1443f9ff0030359c5012c78f0402536982ed86"
+      }
+    ],
+    "entry_root": "2119cc07b7f39d252ea17f613d59ddd33ab4e35ff55ff0929fa6e3761dd3cf86",
+    "status": "issued"
+  }
+]

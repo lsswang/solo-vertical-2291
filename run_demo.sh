@@ -18,10 +18,11 @@ run() {
   fi
 }
 
-echo "== 1/5 重新生成确定性夹具（二十张票 + 六个工项 + 导入文件） ==" | tee -a "$LOG"
+echo "== 1/5 重新生成确定性夹具（二十张票 + 六个工项 + 导入文件 + 交班案） ==" | tee -a "$LOG"
 run python3 scripts/build_fixtures.py
+run python3 scripts/build_handover_fixtures.py
 
-echo "== 2/5 标准库验收测试（17 项） ==" | tee -a "$LOG"
+echo "== 2/5 标准库验收测试（原练习 17 项 + 交班公证台 12 项） ==" | tee -a "$LOG"
 run python3 -m unittest discover -s tests -v
 
 echo "== 3/5 端到端情景演练（53 项判定，写出 out/ 证据） ==" | tee -a "$LOG"

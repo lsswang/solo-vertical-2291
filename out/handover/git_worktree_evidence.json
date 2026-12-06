@@ -1,0 +1,54 @@
+{
+  "worktree": {
+    "repo_root": "/workspace",
+    "worktree_path": "/workspace/worktrees/current-tally",
+    "branch": "handover/current-tally",
+    "head": "f42eefe59fd8d2fa1695b02651625db32568d283",
+    "status_short": "?? CURRENT_TALLY_WORKTREE.md\n?? current_tally_evaluation.json\n",
+    "git_worktree_list": [
+      {
+        "worktree": "/workspace",
+        "HEAD": "f42eefe59fd8d2fa1695b02651625db32568d283",
+        "detached": ""
+      },
+      {
+        "worktree": "/workspace/worktrees/current-tally",
+        "HEAD": "f42eefe59fd8d2fa1695b02651625db32568d283",
+        "branch": "refs/heads/handover/current-tally"
+      }
+    ],
+    "status_short_after_snapshot": "?? CURRENT_TALLY_WORKTREE.md\n?? current_tally_evaluation.json\n"
+  },
+  "tally_authorize": {
+    "argv": [
+      "-m",
+      "renovote.cli",
+      "authorize",
+      "--out",
+      "current_tally_evaluation.json"
+    ],
+    "returncode": 0,
+    "stdout": "written current_tally_evaluation.json\n",
+    "stderr": ""
+  },
+  "bundled_checks_in_worktree": {
+    "baseline_checks/rev.py": {
+      "script": "baseline_checks/rev.py",
+      "returncode": 0,
+      "stdout": "Later lawful vote V21 extends the new branch; pinned votes remain with their revision.",
+      "stderr": "",
+      "ok": true
+    },
+    "baseline_checks/vote.py": {
+      "script": "baseline_checks/vote.py",
+      "returncode": 0,
+      "stdout": "P-LNW@rev-1 authorized; only DRN, NLT, and WAL are eligible.",
+      "stderr": "",
+      "ok": true
+    }
+  },
+  "snapshot_files": [
+    "current_tally_evaluation.json",
+    "CURRENT_TALLY_WORKTREE.md"
+  ]
+}

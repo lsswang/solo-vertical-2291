@@ -1,0 +1,38 @@
+[
+  {
+    "seal_id": "SEAL-WHOLE-HANDOVER",
+    "seal_text": "整册交班章",
+    "seal_kind": "whole_volume",
+    "holder_id": "SCR-GU-SECRETARY",
+    "available_window_id": "HW-W2",
+    "key_ref": "whole_volume_seal_key",
+    "scope": "complete_volume",
+    "description": "一名秘书持有的整册章；整个班次只在第二轮窗口可用；只有它能证明整册完整性并满足理事会完整交班公示。"
+  },
+  {
+    "seal_id": "SEAL-ITEM-W1",
+    "seal_text": "第一轮逐条章",
+    "seal_kind": "item",
+    "holder_id": "SCR-LIN-01",
+    "window_id": "HW-W1",
+    "agenda_ids": [
+      "AG-01"
+    ],
+    "key_ref": "item_w1_seal_key",
+    "scope": "agenda_certificate_page",
+    "description": "分派给第一轮当班接手人，只能背书 AG-01 册页。"
+  },
+  {
+    "seal_id": "SEAL-ITEM-W2",
+    "seal_text": "第二轮逐条章",
+    "seal_kind": "item",
+    "holder_id": "SCR-SHEN-02",
+    "window_id": "HW-W2",
+    "agenda_ids": [
+      "AG-02"
+    ],
+    "key_ref": "item_w2_seal_key",
+    "scope": "agenda_certificate_page",
+    "description": "分派给第二轮当班接手人，只能背书 AG-02 册页；不能证明整册完整性。"
+  }
+]

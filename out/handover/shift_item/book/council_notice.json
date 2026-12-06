@@ -1,0 +1,57 @@
+{
+  "notice_id": "NOTICE-COUNCIL-HANDOVER-2026-12-06",
+  "issued_at": "2026-12-06T16:10:00+08:00",
+  "shift_id": "HANDOVER-2026-12-06",
+  "volume_id": "VOL-HANDOVER-2026-12-06",
+  "volume_root": "3b732396f36a74f484c8aeb1d150936409ed87e5b2000a49b04e9d3d8dde9d0a",
+  "volume_page": "pages/PAGE-VOL-HANDOVER-2026-12-06.html",
+  "authorization_mode": "item",
+  "accepted": [
+    {
+      "agenda_order": 1,
+      "agenda_id": "AG-01",
+      "case_id": "JIA-PLNW-REV1",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-01-REV-1",
+      "successor_id": "SCR-LIN-01",
+      "successor_name": "林砚",
+      "window_id": "HW-W1",
+      "page_path": "pages/PAGE-AG-01-REV-1.html",
+      "proposal_no": "P-LNW",
+      "revision": "rev-1"
+    },
+    {
+      "agenda_order": 2,
+      "agenda_id": "AG-02",
+      "case_id": "YI-PLNW-REV2",
+      "certificate_id": "HC-HANDOVER-2026-12-06-AG-02-REV-2",
+      "successor_id": "SCR-SHEN-02",
+      "successor_name": "沈续",
+      "window_id": "HW-W2",
+      "page_path": "pages/PAGE-AG-02-REV-2.html",
+      "proposal_no": "P-LNW",
+      "revision": "rev-2"
+    }
+  ],
+  "pending": [
+    {
+      "agenda_order": 3,
+      "agenda_id": "AG-03",
+      "case_id": "PENDING-P-PAV",
+      "title": "待接：P-PAV 路面修补虽有合格验收，但整轮仅 2/11，无真实授权证书",
+      "proposal_no": "P-PAV",
+      "revision": "rev-1",
+      "window_id": "HW-W2",
+      "reason_codes": [
+        "NO_MAJORITY_AUTHORIZATION"
+      ],
+      "reason": "P-PAV 仅 2 张同意，低于固定门槛 11；验收合格不等于议案授权，故不发交接证书、不编入生效文书。"
+    }
+  ],
+  "whole_volume_seal": null,
+  "publication_accepted_by_council": false,
+  "publication_decision": "REJECTED [WHOLE_VOLUME_SEAL_REQUIRED]: council complete handover publication requires the whole-volume seal; separate item seals prove only their own entries",
+  "reason_codes": [
+    "WHOLE_VOLUME_SEAL_REQUIRED"
+  ],
+  "notice_page_path": "council_complete_handover_notice.html"
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "renovote.lineage_matrix_case/v1",
+  "shift": {
+    "shift_id": "HANDOVER-LINEAGE-MATRIX",
+    "term_id": "TERM-LINEAGE"
+  },
+  "keys": {
+    "notary_hmac_key": "fictional-lineage-matrix-notary-key-2184"
+  },
+  "windows": [
+    {
+      "window_id": "LW-W1",
+      "label": "原始轮窗口",
+      "opens_at": "2026-12-01T09:00:00+08:00",
+      "closes_at": "2026-12-01T12:00:00+08:00",
+      "issued_at": "2026-12-01T10:00:00+08:00"
+    },
+    {
+      "window_id": "LW-W2",
+      "label": "改版/撤回窗口",
+      "opens_at": "2026-12-02T09:00:00+08:00",
+      "closes_at": "2026-12-02T12:00:00+08:00",
+      "issued_at": "2026-12-02T10:00:00+08:00"
+    },
+    {
+      "window_id": "LW-W3",
+      "label": "重新签发窗口",
+      "opens_at": "2026-12-03T09:00:00+08:00",
+      "closes_at": "2026-12-03T12:00:00+08:00",
+      "issued_at": "2026-12-03T10:00:00+08:00"
+    }
+  ],
+  "successors": [
+    {
+      "successor_id": "SCR-LM-ONE",
+      "name": "矩阵接手人一",
+      "role": "原始决定具名接收人",
+      "window_ids": [
+        "LW-W1"
+      ],
+      "registration_id": "REG-LM-1",
+      "roster_version": "V1",
+      "contact": "lm1@fic.invalid",
+      "office": "矩阵交班室"
+    },
+    {
+      "successor_id": "SCR-LM-TWO",
+      "name": "矩阵接手人二",
+      "role": "改版/撤回证书具名接收人",
+      "window_ids": [
+        "LW-W2"
+      ],
+      "registration_id": "REG-LM-2",
+      "roster_version": "V1",
+      "contact": "lm2@fic.invalid",
+      "office": "矩阵交班室"
+    },
+    {
+      "successor_id": "SCR-LM-THREE",
+      "name": "矩阵接手人三",
+      "role": "重新签发决定具名接收人",
+      "window_ids": [
+        "LW-W3"
+      ],
+      "registration_id": "REG-LM-3",
+      "roster_version": "V1",
+      "contact": "lm3@fic.invalid",
+      "office": "矩阵交班室"
+    }
+  ],
+  "seals": [],
+  "oral_claims": [
+    {
+      "claim_id": "ORAL-MATRIX",
+      "text": "标题一样，口头说沿用旧票",
+      "used": false
+    }
+  ]
+}
